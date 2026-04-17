@@ -391,6 +391,9 @@ fi
 if [[ ! "${CQFD_NO_USER_GIT_CONFIG:-false}" =~ ^(true|yes)$ ]] && [[ -f "$HOME/.gitconfig" ]]; then
 	DOSH_DOCKER_RUN_EXTRA_OPTS+=" -v ${HOME// /\\ }/.gitconfig:${HOME// /\\ }/.gitconfig"
 fi
+if [[ ! "${CQFD_NO_SYSTEM_GIT_CONFIG:-false}" =~ ^(true|yes)$ ]] && [[ -f "/etc/gitconfig" ]]; then
+	DOSH_DOCKER_RUN_EXTRA_OPTS+=" -v /etc/gitconfig:/etc/gitconfig"
+fi
 if [[ "$docker_run_args" ]]
 then
 	DOSH_DOCKER_RUN_EXTRA_OPTS+=" $docker_run_args"
