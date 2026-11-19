@@ -41,6 +41,9 @@ This becomes useful when building an application designed for another Linux
 system, e.g. building an old embedded firmware that only works in an older
 Linux distribution.
 
+By default, the _run_ command is assumed, with the default command string
+configured in your _.cqfdrc_ (see build.command).
+
 == COMMANDS
 
 *init*::
@@ -76,14 +79,6 @@ Linux distribution.
 *help*::
 	Show this help text.
 
-By default, the _run_ command is assumed, with the default command string
-configured in your _.cqfdrc_ (see build.command).
-
-Command options for run:
-
-*-c ARGUMENT_STRING*::
-	Append argument string to the default command string.
-
 == OPTIONS
 
 *--reinit*::
@@ -118,6 +113,11 @@ Command options for run:
 
 *-h* or *--help*::
 	Show this help text.
+
+== RUN OPTIONS
+
+*-c ARGUMENT_STRING*::
+	Append argument string to the default command string.
 
 == ENVIRONMENT VARIABLES
 
