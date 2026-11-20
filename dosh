@@ -572,31 +572,36 @@ docker_build() {
 	# Append dosh instructions to a temporary Dockerfile
 	cat "$1" - <<EOF >doshfile
 
+ARG DOSH_USER
+ARG DOSH_UID
+ARG DOSH_GID
+ARG DOSH_GROUPS
+ARG DOSH_HOME
 USER root
-RUN grep -q "^$USER:" /etc/group \
- || groupadd --non-unique --gid ${GROUPS[0]} $USER \
- || addgroup -g ${GROUPS[0]} $USER; \
-    grep -q "^$USER:" /etc/passwd \
- || useradd  --non-unique --gid ${GROUPS[0]} --uid $UID --create-home --home-dir $HOME --shell /bin/sh $USER \
- || adduser  -G $USER -u $UID -h $HOME -s /bin/sh -D $USER; \
+RUN grep -q "^\$DOSH_USER:" /etc/group \
+ || groupadd --non-unique --gid \$DOSH_GID \$DOSH_USER \
+ || addgroup -g \$DOSH_GID \$DOSH_USER; \
+    grep -q "^\$DOSH_USER:" /etc/passwd \
+ || useradd  --non-unique --gid \$DOSH_GID --uid \$DOSH_UID --create-home --home-dir \$DOSH_HOME --shell /bin/sh \$DOSH_USER \
+ || adduser  -G \$DOSH_USER -u \$DOSH_UID -h \$DOSH_HOME -s /bin/sh -D \$DOSH_USER; \
     grep -q "^dind:" /etc/group \
  || groupadd --non-unique --gid ${did[2]} dind \
  || addgroup -g ${did[2]} dind; \
     grep -q "^dind:x:${did[2]}:.*$USER" /etc/group \
  || usermod  --append --group dind $USER \
  || addgroup $USER dind; \
-    for i in ${GROUP_NAMES[*]}; do \
+    for i in \$DOSH_GROUPS; do \
       name=\$(echo "\$i" | cut -d: -f1); \
       gid=\$(echo "\$i" | cut -d: -f2); \
       grep -q "^_\$name:" /etc/group \
  ||   groupadd --non-unique --gid "\$gid" "_\$name" \
  ||   addgroup -g "\$gid" "_\$name"; \
-      grep -q "^_\$name:x:.*:.*$USER" /etc/group \
- ||   usermod  --append --group "_\$name" $USER \
- ||   addgroup $USER "_\$name"; \
+      grep -q "^_\$name:x:.*:.*\$DOSH_USER" /etc/group \
+ ||   usermod  --append --group "_\$name" \$DOSH_USER \
+ ||   addgroup \$DOSH_USER "_\$name"; \
     done; \
     unset i; \
-    if test -d /etc/sudoers.d; then echo "%$USER ALL=(ALL) NOPASSWD: ALL" >>"/etc/sudoers.d/$USER"; fi
+    if test -d /etc/sudoers.d; then echo "%\$DOSH_USER ALL=(ALL) NOPASSWD: ALL" >>"/etc/sudoers.d/\$DOSH_USER"; fi
 EOF
 
 	# List the files from the Dockerfile to send to the docker daemon if no
@@ -689,7 +694,7 @@ EOF
 	buildopts+=(--build-arg "DOSH_USER=$USER")
 	buildopts+=(--build-arg "DOSH_UID=$UID")
 	buildopts+=(--build-arg "DOSH_GID=${GROUPS[0]}")
-	buildopts+=(--build-arg "DOSH_GROUPS=${GROUPS[*]}")
+	buildopts+=(--build-arg "DOSH_GROUPS=${GROUP_NAMES[*]:-}")
 	buildopts+=(--build-arg "DOSH_HOME=$HOME")
 
 	# Do not send the build context to the daemon if neither ADD nor COPY
