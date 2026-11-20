@@ -577,6 +577,8 @@ ARG DOSH_UID
 ARG DOSH_GID
 ARG DOSH_GROUPS
 ARG DOSH_HOME
+ARG DOSH_DOCKER_NAME
+ARG DOSH_DOCKER_GID
 USER root
 RUN grep -q "^\$DOSH_USER:" /etc/group \
  || groupadd --non-unique --gid \$DOSH_GID \$DOSH_USER \
@@ -584,12 +586,12 @@ RUN grep -q "^\$DOSH_USER:" /etc/group \
     grep -q "^\$DOSH_USER:" /etc/passwd \
  || useradd  --non-unique --gid \$DOSH_GID --uid \$DOSH_UID --create-home --home-dir \$DOSH_HOME --shell /bin/sh \$DOSH_USER \
  || adduser  -G \$DOSH_USER -u \$DOSH_UID -h \$DOSH_HOME -s /bin/sh -D \$DOSH_USER; \
-    grep -q "^dind:" /etc/group \
- || groupadd --non-unique --gid ${did[2]} dind \
- || addgroup -g ${did[2]} dind; \
-    grep -q "^dind:x:${did[2]}:.*$USER" /etc/group \
- || usermod  --append --group dind $USER \
- || addgroup $USER dind; \
+    grep -q "^\$DOSH_DOCKER_NAME:" /etc/group \
+ || groupadd --non-unique --gid \$DOSH_DOCKER_GID \$DOSH_DOCKER_NAME \
+ || addgroup -g \$DOSH_DOCKER_GID \$DOSH_DOCKER_NAME; \
+    grep -q "^\$DOSH_DOCKER_NAME:x:\$DOSH_DOCKER_GID:.*\$DOSH_USER" /etc/group \
+ || usermod  --append --group \$DOSH_DOCKER_NAME \$DOSH_USER \
+ || addgroup \$DOSH_USER \$DOSH_DOCKER_NAME; \
     for i in \$DOSH_GROUPS; do \
       name=\$(echo "\$i" | cut -d: -f1); \
       gid=\$(echo "\$i" | cut -d: -f2); \
@@ -696,6 +698,8 @@ EOF
 	buildopts+=(--build-arg "DOSH_GID=${GROUPS[0]}")
 	buildopts+=(--build-arg "DOSH_GROUPS=${GROUP_NAMES[*]:-}")
 	buildopts+=(--build-arg "DOSH_HOME=$HOME")
+	buildopts+=(--build-arg "DOSH_DOCKER_NAME=dind")
+	buildopts+=(--build-arg "DOSH_DOCKER_GID=${did[2]}")
 
 	# Do not send the build context to the daemon if neither ADD nor COPY
 	# instructions in Dockerfile.
