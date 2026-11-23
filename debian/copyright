@@ -37,6 +37,7 @@ Copyright: Copyright The Buildroot developers <buildroot@buildroot.org>
 License: GPL-2+
 
 Files:
+ docker/brew/Dockerfile
  docker/kas/Dockerfile
  docker/raspberrypios/Dockerfile
  docker/ubuntu/Dockerfile
