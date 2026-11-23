@@ -1,7 +1,7 @@
 ---
 title: "Download"
 permalink: /download/
-excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux, and Windows."
+excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux, macOS, and Windows."
 ---
 
 <p id="dosh-os" class="notice--info" hidden></p>
@@ -46,12 +46,30 @@ $ sudo apt install ~/Downloads/dosh_9_all.deb
 $ sudo dnf install ~/Downloads/dosh-9-1.noarch.rpm
 ```
 
+Or, add the repository as a tap of the third-party package manager
+[Homebrew], and install it:
+
+```console
+$ brew tap gportay/dosh https://github.com/gportay/dosh
+$ brew install gportay/dosh/dosh
+```
+
 Or, for other distributions, extract the archive, and install it:
 
 ```console
 $ tar xf ~/Downloads/dosh-9.tar.gz
 $ cd dosh-9
 $ sudo make install
+```
+
+## macOS
+
+Install [Docker Desktop for Mac], and the third-party package manager
+[Homebrew]. Then, add the repository as a tap, and install it from a terminal:
+
+```console
+$ brew tap gportay/dosh https://github.com/gportay/dosh
+$ brew install gportay/dosh/dosh
 ```
 
 ## Windows
@@ -66,6 +84,8 @@ $ sudo apt install ./dosh_9_all.deb
 
 [Docker Engine]: https://docs.docker.com/engine/install/
 [Docker Desktop]: https://docs.docker.com/desktop/features/wsl/
+[Docker Desktop for Mac]: https://docs.docker.com/desktop/setup/install/mac-install/
+[Homebrew]: https://brew.sh/
 
 <script>
   // Propose the section of the visitor's operating system.
@@ -77,7 +97,9 @@ $ sudo apt install ./dosh_9_all.deb
     var os;
     if (/android|iphone|ipad|ipod/i.test(ua))
       return;
-    if (/win/i.test(platform))
+    if (/mac/i.test(platform))
+      os = { id: "macos", name: "macOS" };
+    else if (/win/i.test(platform))
       os = { id: "windows", name: "Windows" };
     else if (/linux|x11|cros/i.test(platform))
       os = { id: "linux", name: "Linux" };

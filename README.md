@@ -532,6 +532,20 @@ _Note_: Uninstall it using the package manager:
 
 	$ sudo dnf remove dosh
 
+#### HOMEBREW
+
+First, add the repository as a tap:
+
+	$ brew tap gportay/dosh https://github.com/gportay/dosh
+
+Then, install it using the third-party package manager:
+
+	$ brew install gportay/dosh/dosh
+
+_Note_: Uninstall it using the third-party package manager:
+
+	$ brew uninstall dosh
+
 ### SOURCES
 
 Run one of the following commands to install *dosh(1)*.
