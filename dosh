@@ -591,6 +591,7 @@ RUN grep -q "^$USER:" /etc/group \
  ||   usermod  --append --group "_\$name" $USER \
  ||   addgroup $USER "_\$name"; \
     done; \
+    unset i; \
     if test -d /etc/sudoers.d; then echo "%$USER ALL=(ALL) NOPASSWD: ALL" >>"/etc/sudoers.d/$USER"; fi
 EOF
 
