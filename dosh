@@ -581,7 +581,7 @@ RUN grep -q "^$USER:" /etc/group \
     grep -q "^dind:x:${did[2]}:.*$USER" /etc/group \
  || usermod  --append --group dind $USER \
  || addgroup $USER dind; \
-    for i in ${GROUP_NAMES[@]}; do \
+    for i in ${GROUP_NAMES[*]}; do \
       name=\$(echo "\$i" | cut -d: -f1); \
       gid=\$(echo "\$i" | cut -d: -f2); \
       grep -q "^_\$name:" /etc/group \
