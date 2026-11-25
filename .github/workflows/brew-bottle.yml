@@ -1,0 +1,66 @@
+name: Deploy Homebrew bottle to GitHub Release
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "[0-9]*"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest   # Linux x86_64
+          - macos-15-intel  # macOS Intel
+          - macos-26        # macOS Apple Silicon
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      TAP: ${{ github.repository }}
+      FORMULA: ${{ github.repository }}/${{ github.event.repository.name }}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: Homebrew/actions/setup-homebrew@main
+    - name: Install dependencies
+      run: |
+        brew install asciidoctor bash coreutils gnupg
+    - name: Setup GPG
+      env:
+        GPG_PRIVATE_KEY: ${{ secrets.PGP_PRIVATE_KEY_BLOCK }}
+      run: |
+        echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+    - name: Build bottle
+      run: |
+        ver="$(bash ${{ github.event.repository.name }} --version)"
+        make "${{ github.event.repository.name }}-$ver.tar.gz"
+        sha256="$(shasum -a 256 "${{ github.event.repository.name }}-$ver.tar.gz" | cut -d' ' -f1)"
+        brew tap-new --no-git "$TAP"
+        brew trust "$TAP"
+        formula="$(brew --repository "$TAP")/Formula/${{ github.event.repository.name }}.rb"
+        cp Formula/${{ github.event.repository.name }}.rb "$formula"
+        perl -pi -e "s|^  url \".*\"|  url \"file://$PWD/${{ github.event.repository.name }}-$ver.tar.gz\"|; s|^  sha256 \".*\"|  sha256 \"$sha256\"|" "$formula"
+        brew install --build-bottle "$FORMULA"
+        brew test "$FORMULA"
+        brew bottle --json --root-url="https://github.com/${{ github.repository }}/releases/download/$ver" "$FORMULA"
+        for i in ${{ github.event.repository.name }}--*.bottle.*; do mv "$i" "${{ github.event.repository.name }}-${i#${{ github.event.repository.name }}--}"; done
+    - name: Sign bottle
+      env:
+        GPG_PRIVATE_KEY_PASSPHRASE: ${{ secrets.PGP_PRIVATE_KEY_PASSPHRASE }}
+      run: |
+        for i in ${{ github.event.repository.name }}*.bottle.tar.gz; do echo "$GPG_PRIVATE_KEY_PASSPHRASE" | gpg --batch --pinentry-mode=loopback --passphrase-fd=0 --detach-sign --no-armor "$i"; done
+    - name: Lint formula
+      run: |
+        brew style Formula/${{ github.event.repository.name }}.rb
+        brew audit --strict "$FORMULA"
+    - name: Create release
+      uses: softprops/action-gh-release@v2
+      if: github.ref_type == 'tag'
+      with:
+        files: |
+          ${{ github.event.repository.name }}*.bottle.tar.gz
+          ${{ github.event.repository.name }}*.bottle.json
+          ${{ github.event.repository.name }}*.sig
