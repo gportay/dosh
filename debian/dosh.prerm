@@ -3,14 +3,32 @@
 
 set -e
 
-DEB_HOST_MULTIARCH="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+multiarch() {
+  case "$(dpkg --print-architecture)" in
+  amd64) echo x86_64-linux-gnu ;;
+  arm64) echo aarch64-linux-gnu ;;
+  armel) echo arm-linux-gnueabi ;;
+  armhf) echo arm-linux-gnueabihf ;;
+  i386) echo i386-linux-gnu ;;
+  loong64) echo loongarch64-linux-gnu ;;
+  mips64el) echo mips64el-linux-gnuabi64 ;;
+  ppc64el) echo powerpc64le-linux-gnu ;;
+  riscv64) echo riscv64-linux-gnu ;;
+  s390x) echo s390x-linux-gnu ;;
+  *) dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null ;;
+  esac
+}
+
+DEB_HOST_MULTIARCH="$(multiarch)" || DEB_HOST_MULTIARCH=
 
 case "$1" in
 remove)
-  rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-bash"
-  rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-sh"
-  rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-shell"
-  rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-zsh"
+  if [ -n "$DEB_HOST_MULTIARCH" ]; then
+    rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-bash"
+    rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-sh"
+    rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-shell"
+    rm -f "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-zsh"
+  fi
   ;;
 esac
 
