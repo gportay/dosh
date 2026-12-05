@@ -898,6 +898,7 @@ is_shopt_argument() {
 shopts=()
 dockerfile="${DOSH_DOCKERFILE:-}"
 platform="${DOSH_PLATFORM:-}"
+# shellcheck disable=SC2178
 groups="${DOSH_GROUPS:-}"
 mount_options="${DOSH_MOUNT_OPTIONS:-}"
 if test -e /sys/fs/selinux/enforce && grep -q 1 /sys/fs/selinux/enforce
