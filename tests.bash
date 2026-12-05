@@ -240,7 +240,7 @@ echo
 
 run "Test option --dry-run"
 if dosh --dry-run 2>&1 | tee /dev/stderr | \
-   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
 then
 	ok
 else
@@ -250,7 +250,7 @@ echo
 
 run "Test option --verbose"
 if dosh --verbose -c "true" 2>&1 >/dev/null | tee /dev/stderr | \
-   grep -q "docker run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\} -c true"
+   grep -q "docker run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\} -c true"
 then
 	ok
 else
@@ -397,7 +397,7 @@ echo
 
 run "Test option --sudo"
 if DOSH_SUDO="echo sudo" dosh --sudo | tee /dev/stderr | \
-   grep -q "sudo docker run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "sudo docker run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
 
 then
 	ok
@@ -752,7 +752,7 @@ echo
 
 run "Test DOSH_MOUNT_OPTIONS environment variable"
 if DOSH_MOUNT_OPTIONS=z dosh --dry-run 2>&1 | tee /dev/stderr | \
-   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:z --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:z --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
 then
 	ok
 else
@@ -772,7 +772,7 @@ echo
 
 run "Test option --mount-options"
 if dosh --dry-run --mount-options Z 2>&1 | tee /dev/stderr | \
-   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:Z --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:Z --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
 then
 	ok
 else
@@ -901,7 +901,7 @@ echo
 
 run "Test DOSH_DOCKER environment variable"
 if DOSH_DOCKER="echo docker" dosh | tee /dev/stderr | \
-   grep -q "docker run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "docker run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}"
 then
 	ok
 else
@@ -940,7 +940,7 @@ echo
 
 run "Test DOSH_DOCKER_RUN_EXTRA_OPTS environment variable with echo short option -e"
 if DOSH_DOCKER_RUN_EXTRA_OPTS="-e ECHO_SHORT_OPTION=true" dosh --dry-run 2>&1 | tee /dev/stderr | \
-   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh -e ECHO_SHORT_OPTION=true dosh-$USER-[0-9a-z]\{64\}"
+   grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh -e ECHO_SHORT_OPTION=true dosh-$USER-[0-9a-z]\{64\}"
 then
 	ok
 else
