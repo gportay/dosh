@@ -382,7 +382,6 @@ fi
 if [[ ! "${CQFD_NO_SSH_CONFIG:-false}" =~ ^(true|yes)$ ]] && [[ -d /etc/ssh ]]
 then
 	DOSH_DOCKER_RUN_EXTRA_OPTS+=" -v /etc/ssh:/etc/ssh"
-
 fi
 if [[ ! "${CQFD_NO_SSH_AUTH_SOCK:-false}" =~ ^(true|yes)$ ]] && [[ "$SSH_AUTH_SOCK" ]]
 then
