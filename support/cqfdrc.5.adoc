@@ -84,11 +84,6 @@ line, and right after a section.
 	A space-separated list of extra arguments used to invoke _docker
 	build_.
 
-*docker_pull_args (optional)*::
-	A space-separated list of extra arguments used to invoke _docker
-	pull_.
-	_docker_pull_args_ is *unsupported*.
-
 *docker_run_args (optional)*::
 	A space-separated list of extra arguments used to invoke _docker run_.
 
