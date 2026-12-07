@@ -1213,10 +1213,14 @@ then
 	exit
 fi
 
-# Set target platform for build
+# Set the target platform for build if platform set
 if [[ ${platform:-} ]]
 then
 	DOSH_DOCKER_BUILD_EXTRA_OPTS+=(--platform "$platform")
+# Or set the native platform for build if platform is unset
+elif [[ ${native_platform:-} ]]
+then
+	DOSH_DOCKER_BUILD_EXTRA_OPTS+=(--platform "$native")
 fi
 
 # Run in a new container
