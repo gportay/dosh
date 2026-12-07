@@ -267,7 +267,7 @@ echo
 
 run "Test option --build"
 if dosh --build --verbose -c "true" 2>&1 | tee /dev/stderr | \
-   grep '^#0 building with "\w\+" instance using docker driver$'
+   grep ' FROM [0-9a-zA-Z./]*ubuntu:22.04'
 then
 	ok
 else
@@ -277,7 +277,7 @@ echo
 
 run "Test option --rebuild"
 if dosh --rebuild --verbose -c "true" 2>&1 | tee /dev/stderr | \
-   grep '^#0 building with "\w\+" instance using docker driver$'
+   grep ' FROM [0-9a-zA-Z./]*ubuntu:22.04'
 then
 	ok
 else
@@ -287,7 +287,7 @@ echo
 
 run "Test DOSH_NOBUILD environment variable"
 if ! DOSH_NOBUILD=1 dosh --build --verbose -c "true" 2>&1 | tee /dev/stderr | \
-   grep -q '^#0 building with "\w\+" instance using docker driver$'
+   grep ' FROM [0-9a-zA-Z./]*ubuntu:22.04'
 then
 	ok
 else
