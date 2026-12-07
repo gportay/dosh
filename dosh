@@ -305,9 +305,23 @@ is_built() {
 }
 
 is_running() {
-	local ids
-	mapfile -t ids < <("${docker[@]}" ps --filter "ancestor=$1" --filter status=running --quiet)
-	test "${#ids[@]}" -gt 0
+	local image
+	local images
+
+	# List running images
+	mapfile -t images < <("${docker[@]}" ps --filter status=running --format "{{.Image}}")
+	for image in "${images[@]}"
+	do
+		# Remove registry and tag if any
+		image="${image##*/}"
+		image="${image%:*}"
+		if [[ "$image" == "${1##*/}" ]]
+		then
+			return 0
+		fi
+	done
+
+	return 1
 }
 
 get_images() {
