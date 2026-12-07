@@ -119,6 +119,7 @@ rm -f "$_libdir/docker/cli-plugins/docker-cqfd"
 %{_dockerlibdir}/cli-plugins/docker-sh
 %{_dockerlibdir}/cli-plugins/docker-shell
 %{_dockerlibdir}/cli-plugins/docker-zsh
+%{_exec_prefix}/lib/dosh/bin/linux-386-dosh
 %{_exec_prefix}/lib/dosh/bin/linux-amd64-dosh
 %{_exec_prefix}/lib/dosh/bin/linux-arm-dosh
 %{_exec_prefix}/lib/dosh/bin/linux-arm-v6-dosh

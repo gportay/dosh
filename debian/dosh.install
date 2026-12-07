@@ -3,6 +3,7 @@ debian/tmp/usr/lib/docker/cli-plugins/docker-bash usr/lib/docker/cli-plugins
 debian/tmp/usr/lib/docker/cli-plugins/docker-sh usr/lib/docker/cli-plugins
 debian/tmp/usr/lib/docker/cli-plugins/docker-shell usr/lib/docker/cli-plugins
 debian/tmp/usr/lib/docker/cli-plugins/docker-zsh usr/lib/docker/cli-plugins
+debian/tmp/usr/lib/dosh/bin/linux-386-dosh usr/lib/dosh/bin
 debian/tmp/usr/lib/dosh/bin/linux-amd64-dosh usr/lib/dosh/bin
 debian/tmp/usr/lib/dosh/bin/linux-arm-dosh usr/lib/dosh/bin
 debian/tmp/usr/lib/dosh/bin/linux-arm-v6-dosh usr/lib/dosh/bin

@@ -1023,6 +1023,7 @@ x86_64)  native="linux/amd64";;
 aarch64) native="linux/arm64";;
 armv6l)  native="linux/arm/v6";;
 armv7l)  native="linux/arm/v7";;
+i?86)    native="linux/386";;
 *)       native="linux/$machine";;
 esac
 

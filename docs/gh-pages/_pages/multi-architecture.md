@@ -23,8 +23,9 @@ described in the Docker [multi-platform] documentation.
 
 Alternatively, use the specific platform helper scripts to run dosh using the
 platform prefixed in the executable filename: `linux-amd64-dosh`,
-`linux-arm64-dosh`, `linux-arm-dosh`, `linux-arm-v6-dosh`, `linux-arm-v7-dosh`,
-`linux-ppc64le-dosh`, `linux-riscv64-dosh` and `linux-s390x-dosh`.
+`linux-386-dosh`, `linux-arm64-dosh`, `linux-arm-dosh`, `linux-arm-v6-dosh`,
+`linux-arm-v7-dosh`, `linux-ppc64le-dosh`, `linux-riscv64-dosh` and
+`linux-s390x-dosh`.
 
 ```console
 $ linux-arm64-dosh -c "uname -m"

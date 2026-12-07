@@ -43,6 +43,7 @@ serve:
 .PHONY: install-world
 install-world: install-all
 install-world: install-linux-amd64-dosh
+install-world: install-linux-386-dosh
 install-world: install-linux-arm64-dosh
 install-world: install-linux-arm-dosh
 install-world: install-linux-arm-v6-dosh
@@ -139,6 +140,7 @@ install-docker-cli-plugin-%:
 
 .PHONY: install-linux-platforms
 install-linux-platforms: install-linux-amd64-dosh
+install-linux-platforms: install-linux-386-dosh
 install-linux-platforms: install-linux-arm64-dosh
 install-linux-platforms: install-linux-arm-dosh
 install-linux-platforms: install-linux-arm-v6-dosh
@@ -149,6 +151,7 @@ install-linux-platforms: install-linux-s390x-dosh
 install-linux-platforms:
 
 install-linux-amd64-dosh:
+install-linux-386-dosh:
 install-linux-arm64-dosh:
 install-linux-arm-dosh:
 install-linux-arm-v6-dosh:
@@ -209,6 +212,7 @@ uninstall:
 		rm -f $(DESTDIR)$$completionsdir/dosh; \
 	fi
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-amd64-dosh
+	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-386-dosh
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-arm64-dosh
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-arm-dosh
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-arm-v6-dosh
@@ -226,6 +230,7 @@ uninstall:
 .PHONY: user-install-world
 user-install-world: user-install-all
 user-install-world: user-install-linux-amd64-dosh
+user-install-world: user-install-linux-386-dosh
 user-install-world: user-install-linux-arm64-dosh
 user-install-world: user-install-linux-arm-dosh
 user-install-world: user-install-linux-arm-v6-dosh
@@ -256,6 +261,7 @@ user-install-docker-cli-plugin-bash:
 user-install-docker-cli-plugin-zsh:
 user-install-linux-platforms:
 user-install-linux-amd64-dosh:
+user-install-linux-386-dosh:
 user-install-linux-arm64-dosh:
 user-install-linux-arm-dosh:
 user-install-linux-arm-v6-dosh:

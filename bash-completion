@@ -125,7 +125,7 @@ _dosh()
 		return
 		;;
 	--platform)
-		COMPREPLY=( $( compgen -W "linux/amd64 linux/arm/v6 linux/arm/v7 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x" -- "$cur" ) )
+		COMPREPLY=( $( compgen -W "linux/386 linux/amd64 linux/arm/v6 linux/arm/v7 linux/arm64 linux/ppc64le linux/riscv64 linux/s390x" -- "$cur" ) )
 		return
 		;;
 	--context)
@@ -276,4 +276,4 @@ _dosh()
 	fi
 	_filedir
 } &&
-complete -F _dosh dosh posh zdosh linux-amd64-dosh linux-arm-dosh linux-arm-v6-dosh linux-arm-v7-dosh linux-arm64-dosh linux-ppc64le-dosh linux-riscv64-dosh linux-s390x-dosh
+complete -F _dosh dosh posh zdosh linux-386-dosh linux-amd64-dosh linux-arm-dosh linux-arm-v6-dosh linux-arm-v7-dosh linux-arm64-dosh linux-ppc64le-dosh linux-riscv64-dosh linux-s390x-dosh
