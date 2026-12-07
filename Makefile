@@ -284,8 +284,14 @@ ci: check tests
 
 DO_RMI_TESTS ?=
 .PHONY: test tests
-test tests:
-	@DO_RMI_TESTS=$(DO_RMI_TESTS) ./tests.bash
+test tests: docker-test
+
+docker-test:
+podman-test: export PODMAN_USERNS = keep-id
+podman-test: export no_auto_context=1
+podman-test:
+%-test:
+	@DO_RMI_TESTS=$(DO_RMI_TESTS) DOCKER=$* ./tests.bash
 
 .PHONY: check
 check: dosh

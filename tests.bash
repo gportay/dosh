@@ -109,8 +109,11 @@ no_doshrc=1
 export no_doshprofile
 export no_doshrc
 
-docker=(docker)
-if "${docker[@]}" info -f "{{println .SecurityOptions}}" | grep -q rootless
+docker=("${DOCKER:-docker}")
+DOSH_DOCKER="${docker[*]}"
+export DOSH_DOCKER
+
+if "${docker[@]}" info 2>/dev/null | grep -q -E '^\s*rootless(: true)?$'
 then
 	DOSH_DOCKER_HOST="${DOCKER_HOST:-unix://$XDG_RUNTIME_DIR/docker.sock}"
 
@@ -250,7 +253,7 @@ echo
 
 run "Test option --verbose"
 if dosh --verbose -c "true" 2>&1 >/dev/null | tee /dev/stderr | \
-   grep -q "docker run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+ -c true"
+   grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+ -c true"
 then
 	ok
 else
@@ -397,7 +400,7 @@ echo
 
 run "Test option --sudo"
 if DOSH_SUDO="echo sudo" dosh --sudo | tee /dev/stderr | \
-   grep -q "sudo docker run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+"
+   grep -q "sudo ${docker[-1]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+"
 then
 	ok
 else
@@ -453,7 +456,7 @@ fi
 
 run "Test option -c"
 if dosh -c "cat /etc/os*release" | tee /dev/stderr | \
-   grep -q 'PRETTY_NAME="Ubuntu 20.04[.0-9]* LTS"'
+   grep -q 'PRETTY_NAME="Ubuntu 22.04[.0-9]* LTS"'
 then
 	ok
 else
@@ -546,7 +549,7 @@ echo
 run "Test option --context"
 tar cf context.tar docker/Dockerfile dosh bash-completion support/* examples/*
 if dosh --build --context context.tar -c "cat /etc/os*release" | tee /dev/stderr | \
-   grep -q 'PRETTY_NAME="Ubuntu 20.04[.0-9]* LTS"'
+   grep -q 'PRETTY_NAME="Ubuntu 22.04[.0-9]* LTS"'
 then
 	ok
 else
@@ -710,7 +713,7 @@ echo
 run "Test option --directory with relative path"
 if ( cd .. && dir="${OLDPWD##*/}" && \
      dosh --directory "$dir" -c "cat /etc/os*release" | tee /dev/stderr | \
-     grep -q 'PRETTY_NAME="Ubuntu 20.04[.0-9]* LTS"' )
+     grep -q 'PRETTY_NAME="Ubuntu 22.04[.0-9]* LTS"' )
 then
 	ok
 else
@@ -721,7 +724,7 @@ echo
 run "Test option --directory with absolute path"
 if ( cd /tmp && dir="$OLDPWD" && \
      dosh --directory "$dir" -c "cat /etc/os*release" | tee /dev/stderr | \
-     grep -q 'PRETTY_NAME="Ubuntu 20.04[.0-9]* LTS"' )
+     grep -q 'PRETTY_NAME="Ubuntu 22.04[.0-9]* LTS"' )
 then
 	ok
 else
@@ -811,7 +814,7 @@ echo
 
 run "Test shebang (dind and bash)"
 if dosh --shell /bin/bash --dind -c 'examples/shebang.dosh' | tee /dev/stderr | \
-   grep -q 'PRETTY_NAME="Ubuntu 20.04[.0-9]* LTS"'
+   grep -q 'PRETTY_NAME="Ubuntu 22.04[.0-9]* LTS"'
 then
 	ok
 else
