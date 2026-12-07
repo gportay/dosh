@@ -1021,6 +1021,8 @@ machine="$(uname -m)"
 case "$machine" in
 x86_64)  native="linux/amd64";;
 aarch64) native="linux/arm64";;
+armv6l)  native="linux/arm/v6";;
+armv7l)  native="linux/arm/v7";;
 *)       native="linux/$machine";;
 esac
 
