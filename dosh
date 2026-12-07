@@ -708,9 +708,9 @@ EOF
 	buildopts+=(--build-arg "DOSH_DOCKER_NAME=dind")
 	buildopts+=(--build-arg "DOSH_DOCKER_GID=${did[2]}")
 
-	# Do not send the build context to the daemon if neither ADD nor COPY
-	# instructions in Dockerfile.
-	if [[ ${#files[@]} -gt 0 ]] && [[ ${no_auto_context:-} ]]
+	# Send the build context to the daemon if the automatic context is
+	# disabled.
+	if [[ ${no_auto_context:-} ]]
 	then
 		# Warning user about lot of data sent to the Docker daemon.
 		if [[ ! -e .dockerignore  ]] && [[ ${has_add_or_copy:-} ]]
