@@ -440,6 +440,13 @@ prune() {
 		   [ "$status" = "Deleted" ] ||
 		   [ "$status" = "Outdated" ]
 		then
+			# Keep the image if it is running
+			if is_running "$tag"
+			then
+				echo "$tag: Image is busy" >&2
+				continue
+			fi
+
 			tags+=("$tag")
 		fi
 	done
