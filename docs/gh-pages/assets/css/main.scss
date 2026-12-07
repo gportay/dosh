@@ -538,11 +538,13 @@ $dosh-dark-muted: #b3b3b3;
     }
 
     img[src$="docker.svg"],
+    img[src$="nerdctl.svg"],
     img[src$="podman.svg"] {
       filter: grayscale(1) invert(1);
     }
 
     a:hover img[src$="docker.svg"],
+    a:hover img[src$="nerdctl.svg"],
     a:hover img[src$="podman.svg"] {
       // Rotate the hue back, to keep the colors of the logos.
       filter: invert(1) hue-rotate(180deg);

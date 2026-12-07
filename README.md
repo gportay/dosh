@@ -295,6 +295,26 @@ Or the following line to the dosh `~/.dosh_profile`:
 Alternatively, use the convenient wrapper script [posh](support/posh) to run
 [dosh] using [podman] underneath without touching the shell and *dosh* files.
 
+## USE NERDCTL
+
+[nerdctl] is a [docker]-compatible command line for [containerd] providing the
+same command line interface, and it can replace [docker] as well.
+
+Add the following two lines to the shell `~/.profile` to tell *dosh* to use
+`/usr/bin/nerdctl` to run `docker` commands:
+
+	DOSH_DOCKER="/usr/bin/nerdctl"
+	export DOSH_DOCKER
+
+Also, disable the context using the option `--no-auto-context`.
+
+_Note_: [nerdctl] builds the images using [BuildKit]; its daemon `buildkitd`
+must be running. For rootless containers, install it using the command
+`containerd-rootless-setuptool.sh install-buildkit`.
+
+Alternatively, use the convenient wrapper script [nsh](support/nsh) to run
+[dosh] using [nerdctl] underneath without touching the shell and *dosh* files.
+
 ## USE CROSS PLATFORM
 
 [dosh(1)] builds and runs images for another [platform][multi-platform] if the
@@ -575,9 +595,11 @@ the terms of the GNU Lesser General Public License as published by the Free
 Software Foundation, either version 2.1 of the License, or (at your option) any
 later version.
 
+[BuildKit]: https://github.com/moby/buildkit
 [DEFAULT SHELL INTERPRETER]: #default-shell-interpreter
 [Dockerfile]: https://docs.docker.com/reference/dockerfile
 [bash]: https://www.gnu.org/software/bash/
+[containerd]: https://github.com/containerd/containerd
 [coreutils 8.30]: https://github.com/coreutils/coreutils/commit/668306ed86c8c79b0af0db8b9c882654ebb66db2
 [docker]: https://github.com/docker/docker
 [dosh(1)]: dosh.1.adoc
@@ -587,7 +609,9 @@ later version.
 [examples]: dosh.1.adoc#examples
 [execve(2)]: https://linux.die.net/man/2/execve
 [multi-platform]: https://docs.docker.com/build/building/multi-platform/
+[nerdctl]: https://github.com/containerd/nerdctl
 [non-root-user]: https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user
 [podman]: https://github.com/containers/podman
+[nsh]: support/nsh
 [posh]: support/posh
 [yadutaf]: https://blog.yadutaf.fr/2017/09/10/running-a-graphical-app-in-a-docker-container-on-a-remote-server/

@@ -34,6 +34,9 @@ logos:
   - name: "Podman"
     logo: "/assets/images/podman.svg"
     url: "https://podman.io/"
+  - name: "nerdctl"
+    logo: "/assets/images/nerdctl.svg"
+    url: "https://github.com/containerd/nerdctl"
 use_cases:
   - title: "Compile for <mark>another distribution</mark>"
     icon: "fas fa-layer-group"

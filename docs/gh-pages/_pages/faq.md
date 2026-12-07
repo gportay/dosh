@@ -18,15 +18,17 @@ needed, and maps your user and groups into the container. See the
 
 ## Which <mark>container engines</mark> does dosh support?
 
-dosh works with any Docker Engine, and with [Podman]. Tell dosh to run Podman
-in your `~/.profile`:
+dosh works with any Docker Engine, and with [Podman] and [nerdctl]. Tell dosh
+to run Podman in your `~/.profile`:
 
 ```bash
 DOSH_DOCKER="/usr/bin/podman"
 export DOSH_DOCKER
 ```
 
-Or, use the wrapper `posh` shipped with dosh. See the [compatibility] page.
+Or, use the wrapper `posh` shipped with dosh. Likewise, set `DOSH_DOCKER` to
+`/usr/bin/nerdctl`, or use the wrapper `nsh`, to run nerdctl. See the
+[compatibility] page.
 
 ## Which <mark>operating systems</mark> does dosh run on?
 
@@ -103,5 +105,6 @@ Visit the [support page].
 [multi-architecture]: {{ "/multi-architecture/" | relative_url }}
 [support page]: {{ "/support/" | relative_url }}
 [Podman]: https://podman.io/
+[nerdctl]: https://github.com/containerd/nerdctl
 [non-root user]: https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user
 [multi-platform]: https://docs.docker.com/build/building/multi-platform/

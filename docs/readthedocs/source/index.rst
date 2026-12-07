@@ -16,6 +16,7 @@ to https://github.com/gportay/dosh/pulls if you want to help out.
    tuning
    dosh-in-dosh
    podman
+   nerdctl
    cross-platform
    interpreter
    requirements
