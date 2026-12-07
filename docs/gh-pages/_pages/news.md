@@ -4,6 +4,15 @@ permalink: /news/
 excerpt: "dosh releases and announcements."
 ---
 
+### dosh runs with <mark>nerdctl</mark>
+
+11 December 2026
+
+dosh now runs with [nerdctl], the Docker-compatible command line for
+[containerd]! It was briefly tested; feedback is welcome. Tell dosh to run
+nerdctl with `DOSH_DOCKER`, or use the new wrapper `nsh` shipped with dosh. The
+option `--no-auto-context` is fixed on the way. See the [compatibility] page.
+
 ### <mark>1000 commits</mark> and a new web site
 
 25 November 2026
@@ -53,6 +62,9 @@ collection of unused images. See the [CHANGELOG][changelog-8] for details.
 Grab the [dosh 8 release][release-8].
 
 [GitHub Pages]: https://pages.github.com/
+[compatibility]: {{ "/compatibility/" | relative_url }}
+[containerd]: https://github.com/containerd/containerd
+[nerdctl]: https://github.com/containerd/nerdctl
 [Read the Docs]: https://dosh.readthedocs.io/
 [web site]: https://www.portay.io/dosh/
 [multi-platform]: https://docs.docker.com/build/building/multi-platform/
