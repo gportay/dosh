@@ -111,6 +111,7 @@ rm -f "$_libdir/docker/cli-plugins/docker-cqfd"
 %{_datadir}/dosh/support/cqfd
 %{_datadir}/dosh/support/doshx
 %{_datadir}/dosh/support/dot-profile
+%{_datadir}/dosh/support/nsh
 %{_datadir}/dosh/support/posh
 %{_datadir}/dosh/support/sedosh
 %{_datadir}/dosh/support/zdosh

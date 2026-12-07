@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#
+# Copyright 2026 Gaël PORTAY
+#
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+
+DOSH_DOCKER="${NERDCTL:-nerdctl}" \
+exec dosh --no-auto-context "$@"

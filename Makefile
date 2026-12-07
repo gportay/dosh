@@ -52,6 +52,7 @@ install-world: install-linux-ppc64le-dosh
 install-world: install-linux-riscv64-dosh
 install-world: install-linux-s390x-dosh
 install-world: install-posh
+install-world: install-nsh
 install-world: install-doshx
 install-world: install-zdosh
 install-world: install-cqfd
@@ -84,6 +85,7 @@ install:
 	install -D -m 644 docker/ubuntu/Dockerfile $(DESTDIR)$(PREFIX)/share/dosh/docker/ubuntu/Dockerfile
 	install -D -m 644 docker/yocto/Dockerfile $(DESTDIR)$(PREFIX)/share/dosh/docker/yocto/Dockerfile
 	install -D -m 755 support/doshx $(DESTDIR)$(PREFIX)/share/dosh/support/doshx
+	install -D -m 755 support/nsh $(DESTDIR)$(PREFIX)/share/dosh/support/nsh
 	install -D -m 755 support/posh $(DESTDIR)$(PREFIX)/share/dosh/support/posh
 	install -D -m 755 support/sedosh $(DESTDIR)$(PREFIX)/share/dosh/support/sedosh
 	install -D -m 755 support/zdosh $(DESTDIR)$(PREFIX)/share/dosh/support/zdosh
@@ -164,6 +166,7 @@ install-linux-%-dosh:
 	ln -sf ../../../bin/dosh $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-$*-dosh
 
 install-posh:
+install-nsh:
 install-doshx:
 install-zdosh:
 install-%:
@@ -193,6 +196,7 @@ uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/docker/ubuntu/Dockerfile
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/docker/yocto/Dockerfile
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/support/doshx
+	rm -f $(DESTDIR)$(PREFIX)/share/dosh/support/nsh
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/support/posh
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/support/sedosh
 	rm -f $(DESTDIR)$(PREFIX)/share/dosh/support/zdosh
@@ -221,6 +225,7 @@ uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-riscv64-dosh
 	rm -f $(DESTDIR)$(PREFIX)/lib/dosh/bin/linux-s390x-dosh
 	rm -f $(DESTDIR)$(PREFIX)/bin/posh
+	rm -f $(DESTDIR)$(PREFIX)/bin/nsh
 	rm -f $(DESTDIR)$(PREFIX)/bin/doshx
 	rm -f $(DESTDIR)$(PREFIX)/bin/zdosh
 	rm -f $(DESTDIR)$(PREFIX)/bin/cqfd
@@ -239,6 +244,7 @@ user-install-world: user-install-linux-ppc64le-dosh
 user-install-world: user-install-linux-riscv64-dosh
 user-install-world: user-install-linux-s390x-dosh
 user-install-world: user-install-posh
+user-install-world: user-install-nsh
 user-install-world: user-install-doshx
 user-install-world: user-install-zdosh
 user-install-world: user-install-cqfd
@@ -270,6 +276,7 @@ user-install-linux-ppc64le-dosh:
 user-install-linux-riscv64-dosh:
 user-install-linux-s390x-dosh:
 user-install-posh:
+user-install-nsh:
 user-install-doshx:
 user-install-zdosh:
 user-install-cqfd:
@@ -288,8 +295,8 @@ test tests: docker-test
 
 docker-test:
 podman-test: export PODMAN_USERNS = keep-id
-podman-test: export no_auto_context=1
-podman-test:
+nerdctl-test podman-test: export no_auto_context = 1
+nerdctl-test podman-test:
 %-test:
 	@DO_RMI_TESTS=$(DO_RMI_TESTS) DOCKER=$* ./tests.bash
 

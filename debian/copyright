@@ -88,6 +88,10 @@ Files: support/doshx
 Copyright: Copyright 2023 Gaël PORTAY
 License: LGPL-2.1
 
+Files: support/nsh
+Copyright: Copyright 2026 Gaël PORTAY
+License: LGPL-2.1
+
 Files: support/posh
 Copyright: Copyright 2019,2023-2024,2026 Gaël PORTAY
 License: LGPL-2.1

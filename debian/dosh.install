@@ -33,6 +33,7 @@ debian/tmp/usr/share/dosh/rc.d/x11.rc usr/share/dosh/rc.d
 debian/tmp/usr/share/dosh/support/cqfd usr/share/dosh/support
 debian/tmp/usr/share/dosh/support/doshx usr/share/dosh/support
 debian/tmp/usr/share/dosh/support/dot-profile usr/share/dosh/support
+debian/tmp/usr/share/dosh/support/nsh usr/share/dosh/support
 debian/tmp/usr/share/dosh/support/posh usr/share/dosh/support
 debian/tmp/usr/share/dosh/support/sedosh usr/share/dosh/support
 debian/tmp/usr/share/dosh/support/zdosh usr/share/dosh/support
