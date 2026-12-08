@@ -493,7 +493,7 @@ else
 fi
 echo
 
-run "Test cross platform with option --platform ($cross_platform = $cross_machine)"
+run "Test cross platform with DOSH_PLATFORM ($cross_platform = $cross_machine)"
 if DOSH_PLATFORM="$cross_platform" dosh -c "uname -m" | tee /dev/stderr | \
    grep -q "^$cross_machine$"
 then
