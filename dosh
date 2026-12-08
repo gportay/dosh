@@ -472,6 +472,7 @@ prune() {
 	do
 		local tag
 		local hash
+		local link
 
 		if [[ ! -e "$symlink" ]] || [[ -L "$symlink" ]]
 		then
