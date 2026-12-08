@@ -1149,7 +1149,8 @@ fi
 echo
 
 run "Test specific bash options (short form)"
-if DOSHELL=/bin/bash dosh -p -c 'echo "$-"'
+if DOSHELL=/bin/bash dosh -p -c 'echo "$-"' | tee /dev/stderr | \
+   grep -q p
 then
 	ok
 else
@@ -1158,7 +1159,8 @@ fi
 echo
 
 run "Test specific dash options (short form)"
-if DOSHELL=/bin/dash dosh -p -c 'echo "$-"'
+if DOSHELL=/bin/dash dosh -p -c 'echo "$-"' | tee /dev/stderr | \
+   grep -q p
 then
 	ok
 else
@@ -1167,7 +1169,8 @@ fi
 echo
 
 run "Test specific zsh options (short form)"
-if DOSHELL=/bin/zsh dosh -p -c 'echo "$-"'
+if DOSHELL=/bin/zsh dosh -p -c 'echo "$-"' | tee /dev/stderr | \
+   grep -q p
 then
 	ok
 else
