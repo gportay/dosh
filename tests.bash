@@ -484,7 +484,7 @@ fi
 echo
 
 run "Test native platform with DOSH_PLATFORM ($native_platform = $native_machine)"
-if DOSH_PLATFORM="$native_platform" dosh --platform "$native_platform" -c "uname -m" | tee /dev/stderr | \
+if DOSH_PLATFORM="$native_platform" dosh -c "uname -m" | tee /dev/stderr | \
    grep -q "^$native_machine$"
 then
 	ok
