@@ -519,6 +519,8 @@ docker_build() {
 	local groups
 	local context_file
 	local has_add_or_copy
+	local did
+	local GROUP_NAMES
 
 	# Do not build image
 	if [[ ${DOSH_NOBUILD:-0} -ne 0 ]]
@@ -548,6 +550,7 @@ docker_build() {
 		do
 			local gid
 			local name
+			local i
 
 			IFS=":" read -r name _ gid _ <<<"$group"
 			for i in "${GROUPS[@]}"
