@@ -910,7 +910,8 @@ fi
 echo
 
 run "Test with a busybox based distro (/bin/ash + adduser/addgroup)"
-if DOSHELL=/bin/ash dosh --dockerfile docker/tests/Dockerfile.alpine --build -c "cat /etc/os*release"
+if DOSHELL=/bin/ash dosh --dockerfile docker/tests/Dockerfile.alpine --build -c "cat /etc/os*release" | tee /dev/stderr | \
+   grep -q '^ID=alpine$'
 then
 	ok
 else
