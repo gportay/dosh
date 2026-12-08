@@ -1098,6 +1098,7 @@ then
 			break
 		fi
 	done
+	unset dockerfiles
 	DOSH_DOCKERFILE="$dockerfile"
 fi
 
