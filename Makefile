@@ -338,7 +338,7 @@ commit-check:
 
 .PHONY: clean
 clean:
-	$(MAKE) -C docs/readthedocs $@
+	-$(MAKE) -C docs/readthedocs $@
 	rm -f cqfd.1.gz cqfdrc.5.gz dosh.1.gz
 	rm -f debian/files debian/debhelper-build-stamp debian/*.substvars \
 	   -R debian/.debhelper/ debian/tmp/ \
