@@ -1041,7 +1041,8 @@ fi
 echo
 
 run "Test when user is set in Dockerfile"
-if dosh --dockerfile docker/tests/Dockerfile.user -c "whoami"
+if dosh --dockerfile docker/tests/Dockerfile.user -c "whoami" | tee /dev/stderr | \
+   grep -q "^$USER$"
 then
 	ok
 else
