@@ -761,7 +761,7 @@ fi
 echo
 
 run "Test DOSH_MOUNT_OPTIONS environment variable (run-time)"
-if ! dosh --mount-options ro -c "touch read-only" 2>&1 | tee /dev/stderr |
+if ! DOSH_MOUNT_OPTIONS=ro dosh -options ro -c "touch read-only" 2>&1 | tee /dev/stderr |
    grep -q "^touch: .*: Read-only file system\$"
 then
 	ok
