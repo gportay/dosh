@@ -1279,6 +1279,7 @@ fi
 # Set the current user privileges for dosh-in-dosh
 if [[ ${dind:-} ]]
 then
+	# Add docker group, bind mount and set docker daemon socket if it exists
 	if [[ ! "${DOSH_DOCKER_HOST:-}" ]]
 	then
 		DOSH_DOCKER_HOST="${DOCKER_HOST:-unix:///var/run/docker.sock}"
@@ -1287,7 +1288,10 @@ then
 	then
 		opts+=("--group-add" "dind")
 		opts+=("--volume" "${DOSH_DOCKER_HOST/*:\/\//}:/var/run/docker.sock:${mount_options:-rw}")
+		opts+=("--env" "DOSH_DOCKER_HOST=unix:///var/run/docker.sock")
 	fi
+
+	# Bind mount the dosh script
 	opts+=("--volume" "$dosh_source:/bin/dosh:ro")
 fi
 
