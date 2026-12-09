@@ -291,11 +291,7 @@ get_tag() {
 
 	file="$(realpath "$1")"
 	hash="$(file_hash "$file")"
-	user="$2"
-	if [[ ! "${2:-}" ]]
-	then
-		user="$(id -un)"
-	fi
+	user="${2:-$(id -un)}"
 	user="${user//[^[:alnum:]_.-]/_}"
 	if [[ "${3:-}" ]]
 	then
