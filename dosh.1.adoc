@@ -134,6 +134,9 @@ line, through *docker-run(1)*.
 **--dockerfile FILE**::
 	Path to the Dockerfile to use.
 
+**--docker-host SOCKET**::
+	The docker daemon socket to connect to.
+
 **--platform TARGET**::
 	Set target platform.
 
@@ -286,6 +289,7 @@ line, through *docker-run(1)*.
 
 **DOSH_DOCKER_HOST**::
 	The docker daemon socket to connect to.
+	Equivalent to --docker-host <SOCKET>.
 
 **DOSH_DOCKERFILE**::
 	The filename of the Dockerfile to use.

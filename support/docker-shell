@@ -52,6 +52,7 @@ dosh, please refer to its help.
 
 Options:
   --dockerfile string    Path to the Dockerfile to use.
+  --docker-host string   The docker daemon socket to connect to.
   --platform string      Set target platform.
   --context string       Path to the context to send to the docker daemon.
   --no-auto-context      Disable the automatic context sent to the docker

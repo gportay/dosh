@@ -70,6 +70,7 @@ Zsh specific options:
 
 Docker related options:
       --dockerfile FILE         Path to the Dockerfile to use.
+      --docker-host SOCKET      The docker daemon socket to connect to.
       --platform TARGET         Set target platform.
       --context TAR             Path to the context to send to the docker
                                 daemon.
@@ -145,6 +146,7 @@ Environment variables:
       DOSH_DOCKER               The docker executable.
 
       DOSH_DOCKER_HOST          The docker daemon socket to connect to.
+                                Equivalent to --docker-host <SOCKET>.
 
       DOSH_DOCKERFILE           The filename of the Dockerfile to use.
                                 Equivalent to --dockerfile <FILE>.
@@ -837,7 +839,7 @@ is_doshopt() {
 }
 
 is_doshopt_argument() {
-	if [[ "$1" =~ ^--(dockerfile|platform|context|docker-attach-extra-options|docker-build-extra-options|docker-exec-extra-options|docker-kill-extra-options|docker-rm-extra-options|docker-rmi-extra-options|docker-run-extra-options|cache-directory|directory|working-directory|mount-options|shell|exec|attach|kill|rm)$ ]]
+	if [[ "$1" =~ ^--(dockerfile|platform|context|docker-attach-extra-options|docker-build-extra-options|docker-exec-extra-options|docker-kill-extra-options|docker-rm-extra-options|docker-rmi-extra-options|docker-run-extra-options|docker-host|cache-directory|directory|working-directory|mount-options|shell|exec|attach|kill|rm)$ ]]
 	then
 		return 0
 	fi
@@ -1031,6 +1033,11 @@ fi
 if [[ ${dockerfile:-} ]]
 then
 	DOSH_DOCKERFILE="$dockerfile"
+fi
+# --docker-host SOCKET to DOSH_DOCKER_HOST
+if [[ ${docker_host:-} ]]
+then
+	DOSH_DOCKER_HOST="$docker_host"
 fi
 # --platform TARGET to DOSH_PLATFORM
 if [[ ${platform:-} ]]
