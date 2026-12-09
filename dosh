@@ -1283,9 +1283,9 @@ then
 	then
 		DOSH_DOCKER_HOST="${DOCKER_HOST:-unix:///var/run/docker.sock}"
 	fi
-	opts+=("--group-add" "dind")
 	if [[ -S "${DOSH_DOCKER_HOST/*:\/\//}" ]]
 	then
+		opts+=("--group-add" "dind")
 		opts+=("--volume" "${DOSH_DOCKER_HOST/*:\/\//}:/var/run/docker.sock:${mount_options:-rw}")
 	fi
 	opts+=("--volume" "$dosh_source:/bin/dosh:ro")
