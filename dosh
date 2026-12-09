@@ -293,7 +293,7 @@ get_tag() {
 	hash="$(file_hash "$file")"
 	user="${2:-$(id -un)}"
 	user="${user//[^[:alnum:]_.-]/_}"
-	target="${3:-$native}"
+	target="${3:-$native_platform}"
 	target="${target//\//-}"
 	echo "dosh-$user-$hash-$target"
 }
@@ -337,7 +337,7 @@ get_images() {
 			platform="${platform//-/\/}"
 			if [ "$hash" = "$platform" ]
 			then
-				platform="$native"
+				platform="$native_platform"
 			fi
 			tag="dosh-$USER-$hash"
 			dockerfile="$(readlink "$symlink" || echo "<none>")"
@@ -1013,12 +1013,12 @@ done
 # Deduce native platform
 machine="$(uname -m)"
 case "$machine" in
-x86_64)  native="linux/amd64";;
-aarch64) native="linux/arm64";;
-armv6l)  native="linux/arm/v6";;
-armv7l)  native="linux/arm/v7";;
-i?86)    native="linux/386";;
-*)       native="linux/$machine";;
+x86_64)  native_platform="linux/amd64";;
+aarch64) native_platform="linux/arm64";;
+armv6l)  native_platform="linux/arm/v6";;
+armv7l)  native_platform="linux/arm/v7";;
+i?86)    native_platform="linux/386";;
+*)       native_platform="linux/$machine";;
 esac
 
 # Apply the dosh options to the dosh environment variables
@@ -1214,7 +1214,7 @@ then
 # Or set the native platform for build if platform is unset
 elif [[ ${native_platform:-} ]]
 then
-	DOSH_DOCKER_BUILD_EXTRA_OPTS+=(--platform "$native")
+	DOSH_DOCKER_BUILD_EXTRA_OPTS+=(--platform "$native_platform")
 fi
 
 # Run in a new container
