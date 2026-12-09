@@ -3,32 +3,22 @@
 
 set -e
 
-multiarch() {
-  case "$(dpkg --print-architecture)" in
-  amd64) echo x86_64-linux-gnu ;;
-  arm64) echo aarch64-linux-gnu ;;
-  armel) echo arm-linux-gnueabi ;;
-  armhf) echo arm-linux-gnueabihf ;;
-  i386) echo i386-linux-gnu ;;
-  loong64) echo loongarch64-linux-gnu ;;
-  mips64el) echo mips64el-linux-gnuabi64 ;;
-  ppc64el) echo powerpc64le-linux-gnu ;;
-  riscv64) echo riscv64-linux-gnu ;;
-  s390x) echo s390x-linux-gnu ;;
-  *) dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null ;;
-  esac
-}
-
-DEB_HOST_MULTIARCH="$(multiarch)" || DEB_HOST_MULTIARCH=
-
 case "$1" in
 configure)
-  if [ -n "$DEB_HOST_MULTIARCH" ]; then
-    mkdir -p "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins"
-    ln -sf ../../../../../usr/lib/docker/cli-plugins/docker-shell "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-shell"
-    ln -sf ../../../../../usr/lib/docker/cli-plugins/docker-bash "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-bash"
-    ln -sf ../../../../../usr/lib/docker/cli-plugins/docker-sh "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-sh"
-    ln -sf ../../../../../usr/lib/docker/cli-plugins/docker-zsh "/usr/lib/$DEB_HOST_MULTIARCH/docker/cli-plugins/docker-zsh"
+  # Remove the cli-plugins symlinks created up to version 9 in the lib
+  # directory specific to the architecture; the docker CLI does not look
+  # for plugins in there.
+  if dpkg --compare-versions "$2" le-nl 9; then
+    for dir in /usr/lib/*/docker/cli-plugins; do
+      [ -d "$dir" ] || continue
+      for name in docker-shell docker-bash docker-sh docker-zsh; do
+        if [ -L "$dir/$name" ] &&
+           [ "$(readlink "$dir/$name")" = "../../../../../usr/lib/docker/cli-plugins/$name" ]; then
+          rm -f "$dir/$name"
+        fi
+      done
+      rmdir "$dir" "${dir%/*}" 2>/dev/null || true
+    done
   fi
   ;;
 esac
