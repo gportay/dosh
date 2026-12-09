@@ -113,12 +113,7 @@ docker=("${DOCKER:-docker}")
 DOSH_DOCKER="${docker[*]}"
 export DOSH_DOCKER
 
-if "${docker[@]}" info 2>/dev/null | grep -q -E '^\s*rootless(: true)?$'
-then
-	DOSH_DOCKER_HOST="${DOCKER_HOST:-unix://$XDG_RUNTIME_DIR/docker.sock}"
-
-	export DOSH_DOCKER_HOST
-elif ! grep -q -w docker < <(groups)
+if ! grep -q -w docker < <(groups)
 then
 	docker=(sudo "${docker[@]}")
 	sudo=1

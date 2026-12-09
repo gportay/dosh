@@ -1282,7 +1282,20 @@ then
 	# Add docker group, bind mount and set docker daemon socket if it exists
 	if [[ ! "${DOSH_DOCKER_HOST:-}" ]]
 	then
-		DOSH_DOCKER_HOST="${DOCKER_HOST:-unix:///var/run/docker.sock}"
+		DOSH_DOCKER_HOST="${DOCKER_HOST:-}"
+	fi
+	if [[ ! "${DOSH_DOCKER_HOST:-}" ]]
+	then
+		for i in "${XDG_RUNTIME_DIR:-/run/user/$UID}/docker.sock" \
+			 "/var/run/docker.sock"
+		do
+			if [[ -S "$i" ]]
+			then
+				DOSH_DOCKER_HOST="unix://$i"
+				break
+			fi
+		done
+		unset i
 	fi
 	if [[ -S "${DOSH_DOCKER_HOST/*:\/\//}" ]]
 	then
