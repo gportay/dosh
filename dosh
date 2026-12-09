@@ -99,7 +99,7 @@ Docker related options:
       --working-directory DIR   Working directory inside the container.
       --sudo                    Run docker with sudo.
       --root                    Run as root.
-      --dind                    Run dosh in dosh.
+      --dind                    Run dosh-in-dosh.
       --groups                  Run with host groups.
       --home                    Bind mount the home directory.
       --parent                  Bind mount the parent directory.

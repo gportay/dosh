@@ -192,7 +192,7 @@ line, through *docker-run(1)*.
 	Run as root.
 
 **--dind**::
-	Run dosh in dosh.
+	Run dosh-in-dosh.
 
 **--groups**::
 	Run with host groups.
