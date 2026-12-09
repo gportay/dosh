@@ -1291,8 +1291,9 @@ then
 		opts+=("--env" "DOSH_DOCKER_HOST=unix:///var/run/docker.sock")
 	fi
 
-	# Bind mount the dosh script
+	# Bind mount the dosh script and set docker executable
 	opts+=("--volume" "$dosh_source:/bin/dosh:ro")
+	opts+=("--env" "DOSH_DOCKER=$DOSH_DOCKER")
 fi
 
 # Set the user groups
