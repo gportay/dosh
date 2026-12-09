@@ -254,6 +254,19 @@ _Note_: Put these lines at the end of the file.
 
 Lines after the if statement only apply in the container.
 
+## DOSH-IN-DOSH
+
+[dosh] allows nested dosh containers using the option `--dind`.
+
+A [dosh] container runs a shell as its entrypoint, and it cannot start the
+docker daemon. Instead, [dosh] bind mounts itself and the docker daemon socket
+into the containers, in cascade, so the docker clients in the containers
+communicate directly with the docker daemon of the host.
+
+The name of the dosh-in-dosh option `--dind` is misleading: it runs the docker
+client in the _docker-outside-of-docker_ mode (aka dood), and not in the
+_docker-in-docker_ mode (aka dind) as the option name suggests.
+
 ## USE PODMAN
 
 [podman] is a daemonless alternative to [docker] providing the same command

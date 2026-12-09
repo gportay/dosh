@@ -14,6 +14,7 @@ to https://github.com/gportay/dosh/pulls if you want to help out.
 
    overview
    tuning
+   dosh-in-dosh
    podman
    cross-platform
    interpreter
