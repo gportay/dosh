@@ -293,11 +293,9 @@ get_tag() {
 	hash="$(file_hash "$file")"
 	user="${2:-$(id -un)}"
 	user="${user//[^[:alnum:]_.-]/_}"
-	if [[ "${3:-}" ]]
-	then
-		target="-${3//\//-}"
-	fi
-	echo "dosh-$user-$hash${target:-}"
+	target="${3:-$native}"
+	target="${target//\//-}"
+	echo "dosh-$user-$hash-$target"
 }
 
 is_built() {
