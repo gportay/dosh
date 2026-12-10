@@ -1304,11 +1304,14 @@ then
 		done
 		unset i
 	fi
-	if [[ -S "${DOSH_DOCKER_HOST/*:\/\//}" ]]
+	if [[ "$DOSH_DOCKER_HOST" =~ ^unix:// ]] && \
+	   [[ -S "${DOSH_DOCKER_HOST/*:\/\//}" ]]
 	then
 		opts+=("--group-add" "dind")
 		opts+=("--volume" "${DOSH_DOCKER_HOST/*:\/\//}:/var/run/docker.sock:${mount_options:-rw}")
 		opts+=("--env" "DOSH_DOCKER_HOST=unix:///var/run/docker.sock")
+	else
+		opts+=("--env" "DOSH_DOCKER_HOST=$DOSH_DOCKER_HOST")
 	fi
 
 	# Bind mount the dosh script and set docker executable
