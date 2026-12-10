@@ -1294,6 +1294,7 @@ then
 	if [[ ! "${DOSH_DOCKER_HOST:-}" ]]
 	then
 		for i in "${XDG_RUNTIME_DIR:-/run/user/$UID}/docker.sock" \
+			 "$HOME/.docker/run/docker.sock" \
 			 "/var/run/docker.sock"
 		do
 			if [[ -S "$i" ]]
