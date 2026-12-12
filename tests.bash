@@ -285,6 +285,28 @@ else
 fi
 echo
 
+run "Test warning if the image is built by a former version of dosh"
+if DOSH_DOCKER_BUILD_EXTRA_OPTS="--label dosh.version=0" \
+   dosh --rebuild -c "true" 2>&1 | tee /dev/stderr | \
+   grep -q "^Warning: dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+: Image built by a former version of dosh\.$"
+then
+	ok
+else
+	ko
+fi
+echo
+
+run "Test no warning if the image is built by the current version of dosh"
+if dosh --rebuild -c "true" && \
+   ! dosh -c "true" 2>&1 | tee /dev/stderr | \
+   grep -q "^Warning: .*: Image built by a former version of dosh\.$"
+then
+	ok
+else
+	ko
+fi
+echo
+
 run "Test DOSH_NOBUILD environment variable"
 if ! DOSH_NOBUILD=1 dosh --build --verbose -c "true" 2>&1 | tee /dev/stderr | \
    grep ' FROM [0-9a-zA-Z./]*ubuntu:22.04'

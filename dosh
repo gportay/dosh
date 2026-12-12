@@ -621,6 +621,7 @@ RUN grep -q "^\$DOSH_USER:" /etc/group \
     done; \
     unset i; \
     if test -d /etc/sudoers.d; then echo "%\$DOSH_USER ALL=(ALL) NOPASSWD: ALL" >>"/etc/sudoers.d/\$DOSH_USER"; fi
+LABEL dosh.version="$VERSION"
 EOF
 
 	# List the files from the Dockerfile to send to the docker daemon if no
@@ -1254,6 +1255,15 @@ then
 			buildopts=()
 		fi
 		docker_build "$DOSH_DOCKERFILE" "$tag" "${context:-}" >&2
+	fi
+
+	# Warn if the image is built by a former version of dosh, as the dosh
+	# instructions may have changed since then
+	imageversion="$("${docker[@]}" image inspect --format '{{ index .Config.Labels "dosh.version" }}' "$tag" 2>/dev/null || true)"
+	if [[ "$imageversion" != "$VERSION" ]]
+	then
+		echo "Warning: $tag: Image built by a former version of dosh." >&2
+		echo "         Consider option --rebuild to update the image." >&2
 	fi
 
 	# Detach the container
