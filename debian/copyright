@@ -11,6 +11,7 @@ License: LGPL-2.1
 Files:
  Makefile
  README.md
+ dosh.1.adoc
  tests.bash
 Copyright: Copyright 2017-2020,2023-2026 Gaël PORTAY
 License: LGPL-2.1
@@ -38,9 +39,7 @@ Files:
 Copyright: Copyright 2026 Gaël PORTAY
 License: LGPL-2.1
 
-Files:
- dosh
- dosh.1.adoc
+Files: dosh
 Copyright: Copyright 2017-2020,2022-2026 Gaël PORTAY
 License: LGPL-2.1
 
