@@ -97,22 +97,12 @@ Install [Docker Desktop for Mac] and the third-party package manager
       <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz.sig">Signature</a>
     </div>
   </article>
-  <article class="dosh-card">
-    <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
-    <h3>Intel</h3>
-    <p>Homebrew bottle for macOS 15 or later<br><code>dosh-9.sequoia.bottle.tar.gz</code></p>
-    <div class="dosh-card__actions">
-      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz">Download</a>
-      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz.sig">Signature</a>
-    </div>
-  </article>
 </div>
 
 Then, install it from a terminal:
 
 ```console
 $ brew install ~/Downloads/dosh-9.arm64_tahoe.bottle.tar.gz
-$ brew install ~/Downloads/dosh-9.sequoia.bottle.tar.gz
 ```
 
 Or, add the repository as a tap, and install it:

@@ -537,15 +537,14 @@ _Note_: Uninstall it using the package manager:
 First, download the package of your platform:
 
 	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz
-	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz
 	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.x86_64_linux.bottle.tar.gz
 
 Then, install it using the third-party package manager:
 
 	$ brew install ./dosh-9.*.bottle.tar.gz
 
-_Note_: The package for Apple Silicon requires macOS 26 or later, and the
-package for Intel requires macOS 15 or later.
+_Note_: The package for macOS requires macOS 26 or later on Apple Silicon;
+Homebrew does not support macOS on Intel anymore.
 
 Or, add the repository as a tap:
 
