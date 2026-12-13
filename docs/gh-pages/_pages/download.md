@@ -5,6 +5,7 @@ excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux
 ---
 
 ## Windows Subsystem for Linux {#wsl}
+{: data-tab="WSL"}
 
 Install [Docker Desktop for Windows] first, and then Ubuntu with
 `wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
@@ -184,6 +185,19 @@ $ brew install gportay/dosh/dosh
       tab.className = "dosh-tabs__tab";
       tab.id = h.id + "-tab";
       tab.textContent = h.textContent;
+      // Name the tab shortly on narrow screens, if the section says so.
+      if (h.dataset.tab) {
+        var long = document.createElement("span");
+        var short = document.createElement("span");
+        long.className = "dosh-tabs__long";
+        long.textContent = h.textContent;
+        short.className = "dosh-tabs__short";
+        short.textContent = h.dataset.tab;
+        short.setAttribute("aria-hidden", "true");
+        tab.textContent = "";
+        tab.appendChild(long);
+        tab.appendChild(short);
+      }
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", h.id + "-panel");
       panel.className = "dosh-tabs__panel";

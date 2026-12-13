@@ -377,6 +377,39 @@ $dosh-hero: #f3f3f3;
   }
 }
 
+.dosh-tabs__short {
+  display: none;
+}
+
+/* Keep the tabs on a single line on narrow screens. */
+@media (max-width: 600px) {
+  // Underline every tab, as the scrolling list clips what overflows it.
+  .dosh-tabs__list {
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 0;
+    scrollbar-width: none;
+  }
+
+  .dosh-tabs__tab {
+    flex: 1 0 auto;
+    margin-bottom: 0;
+    padding: .5rem;
+    border-bottom-color: $dosh-border;
+    font-size: .875em;
+    white-space: nowrap;
+  }
+
+  .dosh-tabs__long {
+    display: none;
+  }
+
+  .dosh-tabs__short {
+    display: inline;
+  }
+}
+
 /* The tab names the section already. */
 .dosh-tabs__panel > h2:first-child {
   display: none;
@@ -610,6 +643,10 @@ $dosh-dark-muted: #b3b3b3;
 
   .dosh-tabs__tab {
     color: $dosh-dark-muted;
+
+    @media (max-width: 600px) {
+      border-bottom-color: $dosh-dark-border;
+    }
 
     &:hover {
       color: $dosh-teal-light;
