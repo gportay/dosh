@@ -348,11 +348,41 @@ $dosh-hero: #f3f3f3;
 }
 
 /* News in a timeline: a line down the left, and a dot for each news. */
+// Leave room for the years, centered on the line.
+.dosh-news .page .page__inner-wrap .page__content {
+  width: calc(100% - 2rem);
+  margin-left: 2rem;
+}
+
 .dosh-news .page__content {
   position: relative;
-  margin-left: .5rem;
   padding-left: 2rem;
   border-left: 2px solid $dosh-teal-light;
+
+  // The year of the news, as a label on the line.
+  > h2 {
+    display: inline-block;
+    margin: 3rem 0 0 calc(-2rem - 1px);
+    padding: .125rem .75rem;
+    transform: translateX(-50%);
+    border: 0;
+    border-radius: 1rem;
+    background: $dosh-teal;
+    color: $dosh-black;
+    font-size: 1em;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    .header-link {
+      display: none;
+    }
+  }
+
+  > h2 + h3 {
+    margin-top: 1.5rem;
+  }
 
   > h3 {
     position: relative;

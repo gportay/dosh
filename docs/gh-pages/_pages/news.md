@@ -7,6 +7,8 @@ classes:
   - dosh-news
 ---
 
+## 2026
+
 ### dosh runs with <mark>nerdctl</mark>
 
 11 December 2026
@@ -51,6 +53,8 @@ cached by backend, and never garbage collected while a container is running.
 See the [CHANGELOG][changelog-9] for details.
 
 Grab the [dosh 9 release][release-9].
+
+## 2025
 
 ### <mark>dosh 8</mark> released
 
