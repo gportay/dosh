@@ -4,6 +4,7 @@
 [![Deploy Debian package to GitHub Release](https://github.com/gportay/dosh/actions/workflows/deb-package.yml/badge.svg)](https://github.com/gportay/dosh/actions/workflows/deb-package.yml)
 [![Deploy Homebrew bottle to GitHub Release](https://github.com/gportay/dosh/actions/workflows/brew-bottle.yml/badge.svg)](https://github.com/gportay/dosh/actions/workflows/brew-bottle.yml)
 [![Deploy RPM package to GitHub Release](https://github.com/gportay/dosh/actions/workflows/rpm-package.yml/badge.svg)](https://github.com/gportay/dosh/actions/workflows/rpm-package.yml)
+[![Makefile CI](https://github.com/gportay/dosh/actions/workflows/makefile.yml/badge.svg)](https://github.com/gportay/dosh/actions/workflows/makefile.yml)
 
 [![Packaging status](https://repology.org/badge/vertical-allrepos/dosh.svg)](https://repology.org/project/dosh/versions)
 
