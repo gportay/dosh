@@ -17,7 +17,7 @@ $ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh_9_all.deb
 $ sudo apt install ./dosh_9_all.deb
 ```
 
-## Linux
+## GNU/Linux {#linux}
 
 Install [Docker Engine], and download the package of your distribution:
 
@@ -112,14 +112,14 @@ it in **System Settings** › **Privacy & Security** › **Open Anyway**.
 
 ## Homebrew
 
-Install [Docker Engine] on Linux, or [Docker Desktop for Mac] on macOS, and the
-third-party package manager [Homebrew]. Then, download the bottle of your
+Install [Docker Engine] on GNU/Linux, or [Docker Desktop for Mac] on macOS, and
+the third-party package manager [Homebrew]. Then, download the bottle of your
 platform:
 
 <div class="dosh-grid dosh-packages">
   <article class="dosh-card">
     <i class="dosh-card__icon fab fa-linux" aria-hidden="true"></i>
-    <h3>Linux on x86_64</h3>
+    <h3>GNU/Linux on x86_64</h3>
     <p>Homebrew bottle<br><code>dosh-9.x86_64_linux.bottle.tar.gz</code></p>
     <div class="dosh-card__actions">
       <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.x86_64_linux.bottle.tar.gz">Download</a>
