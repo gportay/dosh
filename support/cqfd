@@ -313,7 +313,10 @@ fi
 
 if [[ "$cmd_init" ]]
 then
-	DOSH_DOCKER_BUILD_EXTRA_OPTS="$CQFD_EXTRA_BUILD_ARGS"
+	if [[ "$CQFD_EXTRA_BUILD_ARGS" ]]
+	then
+		DOSH_DOCKER_BUILD_EXTRA_OPTS="$CQFD_EXTRA_BUILD_ARGS"
+	fi
 	export DOSH_DOCKER_BUILD_EXTRA_OPTS
 
 	if [[ "$docker_build_args" ]]
@@ -331,7 +334,10 @@ fi
 
 if [[ "$cmd_deinit" ]]
 then
-	DOSH_DOCKER_RMI_EXTRA_OPTS="$CQFD_EXTRA_RMI_ARGS"
+	if [[ "$CQFD_EXTRA_RMI_ARGS" ]]
+	then
+		DOSH_DOCKER_RMI_EXTRA_OPTS="$CQFD_EXTRA_RMI_ARGS"
+	fi
 	export DOSH_DOCKER_RMI_EXTRA_OPTS
 
 	if [[ "$docker_rmi_args" ]]
