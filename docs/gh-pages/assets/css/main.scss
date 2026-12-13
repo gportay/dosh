@@ -375,6 +375,17 @@ $dosh-hero: #f3f3f3;
     border-bottom-color: $dosh-teal;
     color: $dosh-black;
   }
+
+  // Frame the tab on keyboard focus only, not once clicked or tapped.
+  &:focus {
+    outline: 0;
+  }
+
+  &:focus-visible {
+    border-radius: .25rem;
+    outline: 2px solid $dosh-teal;
+    outline-offset: -2px;
+  }
 }
 
 .dosh-tabs__short {
