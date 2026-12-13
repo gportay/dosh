@@ -30,6 +30,15 @@ Install [Docker Engine], and download the package of your distribution:
     </div>
   </article>
   <article class="dosh-card">
+    <i class="dosh-card__icon fas fa-beer-mug-empty" aria-hidden="true"></i>
+    <h3>Homebrew (x86_64)</h3>
+    <p>Homebrew bottle<br><code>dosh-9.x86_64_linux.bottle.tar.gz</code></p>
+    <div class="dosh-card__actions">
+      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.x86_64_linux.bottle.tar.gz">Download</a>
+      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.x86_64_linux.bottle.tar.gz.sig">Signature</a>
+    </div>
+  </article>
+  <article class="dosh-card">
     <i class="dosh-card__icon fab fa-linux" aria-hidden="true"></i>
     <h3>Other distributions</h3>
     <p>Source archive<br><code>dosh-9.tar.gz</code></p>
@@ -44,6 +53,7 @@ Then, install it from a terminal:
 ```console
 $ sudo apt install ~/Downloads/dosh_9_all.deb
 $ sudo dnf install ~/Downloads/dosh-9-1.noarch.rpm
+$ brew install ~/Downloads/dosh-9.x86_64_linux.bottle.tar.gz
 ```
 
 Or, add the repository as a tap of the third-party package manager
@@ -64,8 +74,38 @@ $ sudo make install
 
 ## macOS
 
-Install [Docker Desktop for Mac], and the third-party package manager
-[Homebrew]. Then, add the repository as a tap, and install it from a terminal:
+Install [Docker Desktop for Mac] and the third-party package manager
+[Homebrew], and download the package of your Mac:
+
+<div class="dosh-grid dosh-packages">
+  <article class="dosh-card">
+    <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
+    <h3>Apple Silicon</h3>
+    <p>Homebrew bottle<br><code>dosh-9.arm64_tahoe.bottle.tar.gz</code></p>
+    <div class="dosh-card__actions">
+      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz">Download</a>
+      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz.sig">Signature</a>
+    </div>
+  </article>
+  <article class="dosh-card">
+    <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
+    <h3>Intel</h3>
+    <p>Homebrew bottle<br><code>dosh-9.sequoia.bottle.tar.gz</code></p>
+    <div class="dosh-card__actions">
+      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz">Download</a>
+      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz.sig">Signature</a>
+    </div>
+  </article>
+</div>
+
+Then, install it from a terminal:
+
+```console
+$ brew install ~/Downloads/dosh-9.arm64_tahoe.bottle.tar.gz
+$ brew install ~/Downloads/dosh-9.sequoia.bottle.tar.gz
+```
+
+Or, add the repository as a tap, and install it:
 
 ```console
 $ brew tap gportay/dosh https://github.com/gportay/dosh

@@ -72,7 +72,21 @@ Then, install it using the package manager:
 Homebrew
 ~~~~~~~~
 
-First, add the repository as a tap:
+First, download the package of your platform:
+
+::
+
+	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz
+	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz
+	$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh-9.x86_64_linux.bottle.tar.gz
+
+Then, install it using the third-party package manager:
+
+::
+
+	$ brew install ./dosh-9.*.bottle.tar.gz
+
+Or, add the repository as a tap:
 
 ::
 
