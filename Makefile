@@ -311,8 +311,9 @@ nerdctl-test podman-test:
 	@DO_RMI_TESTS=$(DO_RMI_TESTS) DOCKER=$* ./tests.bash
 
 .PHONY: check
+check: dosh git.rc history.rc shell.rc ssh-agent.rc ssh.rc x11.rc
 check: dosh
-	shellcheck --exclude=SC1090 --exclude=SC1091 $^
+	shellcheck --exclude=SC1090 --exclude=SC1091 --shell bash $^
 
 ifneq (,$(BUMP_VERSION))
 .SILENT: bump
