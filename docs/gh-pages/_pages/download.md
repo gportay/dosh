@@ -6,6 +6,17 @@ excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux
 
 <p id="dosh-os" class="notice--info" hidden></p>
 
+## Windows Subsystem for Linux {#wsl}
+
+Install [Docker Desktop for Windows] first, and then Ubuntu with
+`wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
+Docker Desktop. Finally, in **Ubuntu**:
+
+```console
+$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh_9_all.deb
+$ sudo apt install ./dosh_9_all.deb
+```
+
 ## Linux
 
 Install [Docker Engine], and download the package of your distribution:
@@ -99,17 +110,6 @@ _Note_: The macOS package is not signed nor notarized by Apple; Gatekeeper
 blocks it if opened in Finder. Install it from a terminal, as above, or allow
 it in **System Settings** › **Privacy & Security** › **Open Anyway**.
 
-## Windows
-
-Install [Docker Desktop for Windows] first, and then Ubuntu with
-`wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
-Docker Desktop. Finally, in **Ubuntu**:
-
-```console
-$ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh_9_all.deb
-$ sudo apt install ./dosh_9_all.deb
-```
-
 ## Homebrew
 
 Install [Docker Engine] on Linux, or [Docker Desktop for Mac] on macOS, and the
@@ -170,7 +170,7 @@ $ brew install gportay/dosh/dosh
     if (/mac/i.test(platform))
       os = { id: "macos", name: "macOS" };
     else if (/win/i.test(platform))
-      os = { id: "windows", name: "Windows" };
+      os = { id: "wsl", name: "Windows" };
     else if (/linux|x11|cros/i.test(platform))
       os = { id: "linux", name: "Linux" };
     if (!os || !document.getElementById(os.id))
