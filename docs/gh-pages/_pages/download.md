@@ -81,7 +81,7 @@ Install [Docker Desktop for Mac] and the third-party package manager
   <article class="dosh-card">
     <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
     <h3>Apple Silicon</h3>
-    <p>Homebrew bottle<br><code>dosh-9.arm64_tahoe.bottle.tar.gz</code></p>
+    <p>Homebrew bottle for macOS 26 or later<br><code>dosh-9.arm64_tahoe.bottle.tar.gz</code></p>
     <div class="dosh-card__actions">
       <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz">Download</a>
       <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz.sig">Signature</a>
@@ -90,7 +90,7 @@ Install [Docker Desktop for Mac] and the third-party package manager
   <article class="dosh-card">
     <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
     <h3>Intel</h3>
-    <p>Homebrew bottle<br><code>dosh-9.sequoia.bottle.tar.gz</code></p>
+    <p>Homebrew bottle for macOS 15 or later<br><code>dosh-9.sequoia.bottle.tar.gz</code></p>
     <div class="dosh-card__actions">
       <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz">Download</a>
       <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.sequoia.bottle.tar.gz.sig">Signature</a>

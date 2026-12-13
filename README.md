@@ -544,6 +544,9 @@ Then, install it using the third-party package manager:
 
 	$ brew install ./dosh-9.*.bottle.tar.gz
 
+_Note_: The package for Apple Silicon requires macOS 26 or later, and the
+package for Intel requires macOS 15 or later.
+
 Or, add the repository as a tap:
 
 	$ brew tap gportay/dosh https://github.com/gportay/dosh

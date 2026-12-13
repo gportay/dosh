@@ -86,6 +86,9 @@ Then, install it using the third-party package manager:
 
 	$ brew install ./dosh-9.*.bottle.tar.gz
 
+*Note*: The package for Apple Silicon requires macOS 26 or later, and the
+package for Intel requires macOS 15 or later.
+
 Or, add the repository as a tap:
 
 ::
