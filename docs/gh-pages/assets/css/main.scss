@@ -405,6 +405,11 @@ $dosh-hero: #f3f3f3;
       content: "";
     }
 
+    // A hollow dot for the announcements, a filled one for the releases.
+    &:not([id$="-released"])::before {
+      background: #fff;
+    }
+
     // The date of the news.
     + p {
       margin-top: -.5rem;
@@ -542,6 +547,10 @@ $dosh-dark-muted: #b3b3b3;
     > h3 {
       &::before {
         border-color: $dosh-dark-bg;
+      }
+
+      &:not([id$="-released"])::before {
+        background: $dosh-dark-bg;
       }
 
       + p {
