@@ -67,6 +67,10 @@ install-all: install-docker-cli-plugin
 .PHONY: install
 install:
 	install -D -m 755 dosh $(DESTDIR)$(PREFIX)/bin/dosh
+	case "$(PREFIX)" in \
+	/usr|/usr/local|"$$HOME/.local") ;; \
+	*) sed -e 's,/usr/local/share/dosh/rc.d:,$(PREFIX)/share/dosh/rc.d:&,' dosh >$(DESTDIR)$(PREFIX)/bin/dosh;; \
+	esac
 	install -D -m 644 git.rc $(DESTDIR)$(PREFIX)/share/dosh/rc.d/git.rc
 	install -D -m 644 history.rc $(DESTDIR)$(PREFIX)/share/dosh/rc.d/history.rc
 	install -D -m 644 shell.rc $(DESTDIR)$(PREFIX)/share/dosh/rc.d/shell.rc
@@ -117,6 +121,10 @@ install-bash-completion:
 	                                                    bash-completion)}; \
 	if [ -n "$$completionsdir" ]; then \
 		install -D -m 644 bash-completion $(DESTDIR)$$completionsdir/dosh; \
+		case "$(PREFIX)" in \
+		/usr|/usr/local|"$$HOME/.local") ;; \
+		*) sed -e 's,/usr/local/share/dosh/rc.d:,$(PREFIX)/share/dosh/rc.d:&,' bash-completion >$(DESTDIR)$$completionsdir/dosh;; \
+		esac; \
 	fi
 
 .PHONY: install-docker-cli-plugin
