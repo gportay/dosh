@@ -55,6 +55,14 @@ jobs:
       run: |
         brew style Formula/${{ github.event.repository.name }}.rb
         brew audit --strict "$FORMULA"
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ github.event.repository.name }}-bottle-${{ matrix.os }}
+        path: |
+          ${{ github.event.repository.name }}*.bottle.tar.gz
+          ${{ github.event.repository.name }}*.bottle.json
+          ${{ github.event.repository.name }}*.sig
     - name: Create release
       uses: softprops/action-gh-release@v2
       if: github.ref_type == 'tag'

@@ -42,6 +42,14 @@ jobs:
     - name: Lint package
       run: |
         lintian ${{ github.event.repository.name }}*.dsc ${{ github.event.repository.name }}*.deb
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ github.event.repository.name }}-deb
+        path: |
+          ${{ github.event.repository.name }}*.dsc
+          ${{ github.event.repository.name }}*.deb
+          ${{ github.event.repository.name }}*.sig
     - name: Create release
       uses: softprops/action-gh-release@v2
       if: github.ref_type == 'tag'

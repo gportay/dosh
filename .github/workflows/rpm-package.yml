@@ -43,6 +43,13 @@ jobs:
         mkdir -p ~/.config/rpmlint
         printf "Filters = ['incorrect-fsf-address', 'spelling-error']\n" >~/.config/rpmlint/.toml
         rpmlint ${{ github.event.repository.name }}.spec ${{ github.event.repository.name }}*.rpm
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ github.event.repository.name }}-rpm
+        path: |
+          ${{ github.event.repository.name }}*.rpm
+          ${{ github.event.repository.name }}*.sig
     - name: Create release
       uses: softprops/action-gh-release@v2
       if: github.ref_type == 'tag'

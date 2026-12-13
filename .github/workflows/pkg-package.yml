@@ -51,6 +51,13 @@ jobs:
       run: |
         shellcheck --shell=bash --exclude=SC2034,SC2154,SC2164 PKGBUILD*
         runuser -u nobody -- namcap PKGBUILD* ${{ github.event.repository.name }}*.pkg.tar.zst
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ github.event.repository.name }}-pkg
+        path: |
+          ${{ github.event.repository.name }}*.sig
+          ${{ github.event.repository.name }}*.pkg.tar.zst
     - name: Create release
       uses: softprops/action-gh-release@v2
       if: github.ref_type == 'tag'
