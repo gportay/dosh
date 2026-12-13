@@ -90,7 +90,16 @@ Install [Docker Desktop for Mac] and the third-party package manager
 <div class="dosh-grid dosh-packages">
   <article class="dosh-card">
     <i class="dosh-card__icon fab fa-apple" aria-hidden="true"></i>
-    <h3>Apple Silicon</h3>
+    <h3>macOS 26</h3>
+    <p>macOS package<br><code>dosh-9.pkg</code></p>
+    <div class="dosh-card__actions">
+      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.pkg">Download</a>
+      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.pkg.sig">Signature</a>
+    </div>
+  </article>
+  <article class="dosh-card">
+    <i class="dosh-card__icon fas fa-beer-mug-empty" aria-hidden="true"></i>
+    <h3>Homebrew (Apple Silicon)</h3>
     <p>Homebrew bottle for macOS 26 or later<br><code>dosh-9.arm64_tahoe.bottle.tar.gz</code></p>
     <div class="dosh-card__actions">
       <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9.arm64_tahoe.bottle.tar.gz">Download</a>
@@ -102,7 +111,15 @@ Install [Docker Desktop for Mac] and the third-party package manager
 Then, install it from a terminal:
 
 ```console
+$ sudo installer -pkg ~/Downloads/dosh-9.pkg -target /
 $ brew install ~/Downloads/dosh-9.arm64_tahoe.bottle.tar.gz
+```
+
+_Note_: The macOS package requires bash 4.2 or later, whereas macOS comes
+with bash 3.2; install it using the third-party package manager:
+
+```console
+$ brew install bash
 ```
 
 Or, add the repository as a tap, and install it:
