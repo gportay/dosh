@@ -409,6 +409,12 @@ shebang to [env(1)] and its `-S` option, available since mid-[2018][coreutils
 
 [dosh(1)] is a [bash] script; it requires *bash(1)* 4.2 or later on the host.
 
+_Note_: macOS comes with *bash(1)* 3.2; install a later version using one of
+the third-party package managers Homebrew or MacPorts:
+
+	$ brew install bash
+	$ sudo port install bash
+
 _Note_: The shell interpreter run in the container does not need to be
 *bash(1)*; it defaults to `/bin/sh` (see [DEFAULT SHELL INTERPRETER]).
 

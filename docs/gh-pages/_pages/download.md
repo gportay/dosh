@@ -116,10 +116,12 @@ $ brew install ~/Downloads/dosh-9.arm64_tahoe.bottle.tar.gz
 ```
 
 _Note_: The macOS package requires bash 4.2 or later, whereas macOS comes
-with bash 3.2; install it using the third-party package manager:
+with bash 3.2; install it using one of the third-party package managers
+[Homebrew] or [MacPorts]:
 
 ```console
 $ brew install bash
+$ sudo port install bash
 ```
 
 _Note_: The macOS package is not signed nor notarized by Apple; Gatekeeper
@@ -148,6 +150,7 @@ $ sudo apt install ./dosh_9_all.deb
 [Docker Desktop for Windows]: https://docs.docker.com/desktop/setup/install/windows-install/
 [Docker Desktop for Mac]: https://docs.docker.com/desktop/setup/install/mac-install/
 [Homebrew]: https://brew.sh/
+[MacPorts]: https://www.macports.org/
 
 <script>
   // Propose the section of the visitor's operating system.
