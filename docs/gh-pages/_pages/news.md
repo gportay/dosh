@@ -2,6 +2,9 @@
 title: "News"
 permalink: /news/
 excerpt: "dosh releases and announcements."
+classes:
+  - wide
+  - dosh-news
 ---
 
 ### dosh runs with <mark>nerdctl</mark>

@@ -347,6 +347,45 @@ $dosh-hero: #f3f3f3;
   }
 }
 
+/* News in a timeline: a line down the left, and a dot for each news. */
+.dosh-news .page__content {
+  position: relative;
+  margin-left: .5rem;
+  padding-left: 2rem;
+  border-left: 2px solid $dosh-teal-light;
+
+  > h3 {
+    position: relative;
+    margin-top: 2.5rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &::before {
+      position: absolute;
+      top: .3em;
+      left: calc(-2rem - 1px - .5rem);
+      width: 1rem;
+      height: 1rem;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: $dosh-teal;
+      box-shadow: 0 0 0 2px $dosh-teal;
+      content: "";
+    }
+
+    // The date of the news.
+    + p {
+      margin-top: -.5rem;
+      color: $dosh-teal-dark;
+      font-family: $header-font-family;
+      font-size: .875em;
+      font-weight: 600;
+    }
+  }
+}
+
 /* Sections of the download page in tabs. */
 .dosh-tabs__list {
   display: flex;
@@ -467,6 +506,20 @@ $dosh-dark-text: #e6e6e6;
 $dosh-dark-muted: #b3b3b3;
 
 @media (prefers-color-scheme: dark) {
+  .dosh-news .page__content {
+    border-left-color: $dosh-teal-dark;
+
+    > h3 {
+      &::before {
+        border-color: $dosh-dark-bg;
+      }
+
+      + p {
+        color: $dosh-teal-light;
+      }
+    }
+  }
+
   html,
   body {
     background: $dosh-dark-bg;
