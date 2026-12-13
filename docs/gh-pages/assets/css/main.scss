@@ -29,6 +29,13 @@ $border-radius: .5rem;
 
 @import "minimal-mistakes";
 
+/* Pages without sidebar: as large as the splash page. */
+.wide .page {
+  @include breakpoint($large) {
+    width: 100%;
+  }
+}
+
 body {
   color: $dosh-text;
 }
