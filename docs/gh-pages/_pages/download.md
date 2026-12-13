@@ -4,8 +4,6 @@ permalink: /download/
 excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux, Arch Linux, Manjaro, macOS, and Windows."
 ---
 
-<p id="dosh-os" class="notice--info" hidden></p>
-
 ## Windows Subsystem for Linux {#wsl}
 
 Install [Docker Desktop for Windows] first, and then Ubuntu with
@@ -158,45 +156,102 @@ $ brew install gportay/dosh/dosh
 [MacPorts]: https://www.macports.org/
 
 <script>
-  // Propose the section of the visitor's operating system.
+  // List the sections in tabs, and open the tab of the visitor's operating
+  // system, unless the address names a section.
   (function () {
+    var content = document.querySelector(".page__content");
+    if (!content)
+      return;
+    var headings = Array.prototype.filter.call(content.children, function (e) {
+      return e.tagName === "H2";
+    });
+    if (!headings.length)
+      return;
+
+    var tabs = document.createElement("div");
+    var list = document.createElement("div");
+    tabs.className = "dosh-tabs";
+    list.className = "dosh-tabs__list";
+    list.setAttribute("role", "tablist");
+    tabs.appendChild(list);
+    content.insertBefore(tabs, headings[0]);
+
+    var ids = [];
+    headings.forEach(function (h) {
+      var tab = document.createElement("button");
+      var panel = document.createElement("div");
+      tab.type = "button";
+      tab.className = "dosh-tabs__tab";
+      tab.id = h.id + "-tab";
+      tab.textContent = h.textContent;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", h.id + "-panel");
+      panel.className = "dosh-tabs__panel";
+      panel.id = h.id + "-panel";
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      // Move the section, up to the next one, to its panel.
+      var next = h.nextElementSibling;
+      panel.appendChild(h);
+      while (next && next.tagName !== "H2" && next.tagName !== "SCRIPT") {
+        var e = next;
+        next = next.nextElementSibling;
+        panel.appendChild(e);
+      }
+      list.appendChild(tab);
+      tabs.appendChild(panel);
+      ids.push(h.id);
+      tab.addEventListener("click", function () {
+        select(h.id);
+        history.replaceState(null, "", "#" + h.id);
+      });
+    });
+
+    function select(id) {
+      ids.forEach(function (i) {
+        var tab = document.getElementById(i + "-tab");
+        tab.setAttribute("aria-selected", i === id ? "true" : "false");
+        tab.tabIndex = i === id ? 0 : -1;
+        document.getElementById(i + "-panel").hidden = i !== id;
+      });
+    }
+
+    list.addEventListener("keydown", function (event) {
+      var step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step)
+        return;
+      var i = ids.indexOf(document.activeElement.id.replace(/-tab$/, ""));
+      var id = ids[(i + step + ids.length) % ids.length];
+      select(id);
+      document.getElementById(id + "-tab").focus();
+    });
+
+    window.addEventListener("hashchange", function () {
+      var id = location.hash.slice(1);
+      if (ids.indexOf(id) !== -1) {
+        select(id);
+        tabs.scrollIntoView();
+      }
+    });
+
+    // Open the section of the visitor's operating system.
     var ua = navigator.userAgent || "";
     var platform = ua + " " + ((navigator.userAgentData &&
                                 navigator.userAgentData.platform) ||
                                navigator.platform || "");
     var os;
     if (/android|iphone|ipad|ipod/i.test(ua))
-      return;
-    if (/mac/i.test(platform))
-      os = { id: "macos", name: "macOS" };
+      os = undefined;
+    else if (/mac/i.test(platform))
+      os = "macos";
     else if (/win/i.test(platform))
-      os = { id: "wsl", name: "Windows" };
+      os = "wsl";
     else if (/linux|x11|cros/i.test(platform))
-      os = { id: "linux", name: "Linux" };
-    if (!os || !document.getElementById(os.id))
-      return;
-    var notice = document.getElementById("dosh-os");
-    notice.innerHTML = 'It looks like you are using ' + os.name +
-      '. <a href="#' + os.id + '">Install dosh on ' + os.name + '</a>.';
+      os = "linux";
+    if (ids.indexOf(os) === -1)
+      os = undefined;
 
-    // Some browsers tell the Linux distribution in their user agent.
-    var distros = [
-      { re: /raspbian|raspberry/i, name: "Raspberry Pi OS", pkg: ".deb" },
-      { re: /ubuntu/i, name: "Ubuntu", pkg: ".deb" },
-      { re: /debian/i, name: "Debian", pkg: ".deb" },
-      { re: /fedora/i, name: "Fedora", pkg: ".rpm" }
-    ];
-    for (var i = 0; os.id === "linux" && i < distros.length; i++) {
-      if (!distros[i].re.test(ua))
-        continue;
-      var link = document.querySelector('.dosh-packages a[href$="' + distros[i].pkg + '"]');
-      if (!link)
-        break;
-      notice.innerHTML = 'It looks like you are using ' + distros[i].name +
-        '. <a href="' + link.href + '">Download ' + link.href.split("/").pop() +
-        '</a>, and <a href="#linux">install it</a>.';
-      break;
-    }
-    notice.hidden = false;
+    var hash = location.hash.slice(1);
+    select(ids.indexOf(hash) !== -1 ? hash : os || ids[0]);
   })();
 </script>

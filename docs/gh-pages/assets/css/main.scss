@@ -347,17 +347,39 @@ $dosh-hero: #f3f3f3;
   }
 }
 
-/* Operating system proposed on the download page. */
-#dosh-os {
-  border-radius: 1.25rem;
-  background: $dosh-teal-pale;
-  box-shadow: none;
-  color: $dosh-black;
+/* Sections of the download page in tabs. */
+.dosh-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid $dosh-border;
+}
 
-  a {
+.dosh-tabs__tab {
+  margin-bottom: -2px;
+  padding: .5rem 1rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: $dosh-muted;
+  font-family: $header-font-family;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
     color: $dosh-teal-dark;
-    font-weight: 600;
   }
+
+  &[aria-selected="true"] {
+    border-bottom-color: $dosh-teal;
+    color: $dosh-black;
+  }
+}
+
+/* The tab names the section already. */
+.dosh-tabs__panel > h2:first-child {
+  display: none;
 }
 
 /* White footer, with a thin line on top. */
@@ -582,11 +604,18 @@ $dosh-dark-muted: #b3b3b3;
     }
   }
 
-  #dosh-os {
-    background: $dosh-teal-dark;
-    color: #fff;
+  .dosh-tabs__list {
+    border-bottom-color: $dosh-dark-border;
+  }
 
-    a {
+  .dosh-tabs__tab {
+    color: $dosh-dark-muted;
+
+    &:hover {
+      color: $dosh-teal-light;
+    }
+
+    &[aria-selected="true"] {
       color: #fff;
     }
   }
