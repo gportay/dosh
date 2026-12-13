@@ -124,8 +124,9 @@ $ brew install gportay/dosh/dosh
 
 ## Windows
 
-Install Ubuntu with `wsl --install`, and [Docker Desktop] with **Settings** ›
-**Resources** › **WSL integration** turned on. Then, in **Ubuntu**:
+Install [Docker Desktop for Windows] first, and then Ubuntu with
+`wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
+Docker Desktop. Finally, in **Ubuntu**:
 
 ```console
 $ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh_9_all.deb
@@ -133,7 +134,7 @@ $ sudo apt install ./dosh_9_all.deb
 ```
 
 [Docker Engine]: https://docs.docker.com/engine/install/
-[Docker Desktop]: https://docs.docker.com/desktop/features/wsl/
+[Docker Desktop for Windows]: https://docs.docker.com/desktop/setup/install/windows-install/
 [Docker Desktop for Mac]: https://docs.docker.com/desktop/setup/install/mac-install/
 [Homebrew]: https://brew.sh/
 
