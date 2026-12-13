@@ -312,6 +312,7 @@ nerdctl-test podman-test:
 
 .PHONY: check
 check: dosh git.rc history.rc shell.rc ssh-agent.rc ssh.rc x11.rc
+check: support/armv6-dosh support/armv7-dosh support/cqfd support/docker-cqfd support/docker-shell support/doshx support/dot-profile support/nsh support/posh support/sedosh support/zdosh
 check: dosh
 	shellcheck --exclude=SC1090 --exclude=SC1091 --shell bash $^
 
