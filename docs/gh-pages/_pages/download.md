@@ -1,7 +1,7 @@
 ---
 title: "Download"
 permalink: /download/
-excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux, macOS, and Windows."
+excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux, Arch Linux, Manjaro, macOS, and Windows."
 ---
 
 <p id="dosh-os" class="notice--info" hidden></p>
@@ -30,6 +30,15 @@ Install [Docker Engine], and download the package of your distribution:
     </div>
   </article>
   <article class="dosh-card">
+    <i class="dosh-card__icon fab fa-linux" aria-hidden="true"></i>
+    <h3>Arch Linux, Manjaro</h3>
+    <p>Arch Linux package<br><code>dosh-9-1-any.pkg.tar.zst</code></p>
+    <div class="dosh-card__actions">
+      <a class="btn btn--primary btn--small" href="https://github.com/gportay/dosh/releases/download/9/dosh-9-1-any.pkg.tar.zst">Download</a>
+      <a class="dosh-sig" href="https://github.com/gportay/dosh/releases/download/9/dosh-9-1-any.pkg.tar.zst.sig">Signature</a>
+    </div>
+  </article>
+  <article class="dosh-card">
     <i class="dosh-card__icon fas fa-beer-mug-empty" aria-hidden="true"></i>
     <h3>Homebrew (x86_64)</h3>
     <p>Homebrew bottle<br><code>dosh-9.x86_64_linux.bottle.tar.gz</code></p>
@@ -53,6 +62,7 @@ Then, install it from a terminal:
 ```console
 $ sudo apt install ~/Downloads/dosh_9_all.deb
 $ sudo dnf install ~/Downloads/dosh-9-1.noarch.rpm
+$ sudo pacman -U ~/Downloads/dosh-9-1-any.pkg.tar.zst
 $ brew install ~/Downloads/dosh-9.x86_64_linux.bottle.tar.gz
 ```
 
