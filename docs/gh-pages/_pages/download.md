@@ -122,6 +122,10 @@ with bash 3.2; install it using the third-party package manager:
 $ brew install bash
 ```
 
+_Note_: The macOS package is not signed nor notarized by Apple; Gatekeeper
+blocks it if opened in Finder. Install it from a terminal, as above, or allow
+it in **System Settings** › **Privacy & Security** › **Open Anyway**.
+
 Or, add the repository as a tap, and install it:
 
 ```console
