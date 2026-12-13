@@ -100,8 +100,19 @@ mark {
   }
 
   .greedy-nav button {
-    background: $dosh-black;
-    color: #fff;
+    background: #fff;
+    color: $dosh-teal;
+  }
+
+  /* The lines of the menu button in the color of its text. */
+  .greedy-nav button .navicon,
+  .greedy-nav button .navicon::before,
+  .greedy-nav button .navicon::after {
+    background: currentColor;
+  }
+
+  .greedy-nav button.close .navicon {
+    background: transparent;
   }
 }
 
