@@ -17,6 +17,7 @@ $ sudo apt install ./dosh_9_all.deb
 ```
 
 ## GNU/Linux {#linux}
+{: data-tab="Linux"}
 
 Install [Docker Engine], and download the package of your distribution:
 
