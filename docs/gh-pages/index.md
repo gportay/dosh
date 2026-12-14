@@ -13,7 +13,7 @@ header:
   actions:
     - label: "Download"
       url: "/download/"
-    - label: "Documentation"
+    - label: "<i class='dosh-icon dosh-icon--readthedocs' aria-hidden='true'></i> Documentation"
       url: "https://dosh.readthedocs.io/"
     - label: "<i class='fab fa-fw fa-github'></i> Visit on GitHub"
       url: "https://github.com/gportay/dosh"

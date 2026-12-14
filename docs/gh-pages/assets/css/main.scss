@@ -74,6 +74,20 @@ a {
   white-space: nowrap;
 }
 
+/* Logos missing from Font Awesome, in the color of the text. */
+.dosh-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -.125em;
+  background-color: currentColor;
+  mask: no-repeat center / contain;
+}
+
+.dosh-icon--readthedocs {
+  mask-image: url("../images/readthedocs.svg");
+}
+
 /* Highlight keywords: the theme color on its light tint. */
 mark {
   padding: 0 .15em;
