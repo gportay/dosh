@@ -19,7 +19,7 @@ aarch64
 Running images for a foreign platform requires emulation on the host, as
 described in the Docker [multi-platform] documentation.
 
-## Platform helper scripts
+## Platform <mark>helper scripts</mark>
 
 Alternatively, use the specific platform helper scripts to run dosh using the
 platform prefixed in the executable filename: `linux-amd64-dosh`,
@@ -32,7 +32,7 @@ $ linux-arm64-dosh -c "uname -m"
 aarch64
 ```
 
-## Build Debian and RPM packages
+## Build Debian and RPM <mark>packages</mark>
 
 dosh comes with Dockerfiles to build packages, installed under
 `/usr/share/dosh/docker/`: `deb/Dockerfile` for Debian packages, and

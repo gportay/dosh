@@ -11,7 +11,7 @@ your working directory, as your user, exactly as on the host.
 Running as your user matters: *bitbake* refuses to run as root, and the build
 artifacts belong to you once the build is over.
 
-## Ready-to-use Dockerfiles
+## Ready-to-use <mark>Dockerfiles</mark>
 
 dosh comes with Dockerfiles for the common embedded Linux build systems. The
 distribution packages install them under `/usr/share/dosh/docker/`:
@@ -22,7 +22,7 @@ distribution packages install them under `/usr/share/dosh/docker/`:
 | `kas/Dockerfile`           | Yocto Project with kas         |
 | `raspberrypios/Dockerfile` | Raspberry Pi OS                |
 
-## Build with Yocto
+## Build with <mark>Yocto</mark>
 
 Source the build environment and run *bitbake* from the Poky directory:
 
@@ -32,7 +32,7 @@ $ source oe-init-build-env
 $ bitbake core-image-minimal
 ```
 
-## Build with Buildroot
+## Build with <mark>Buildroot</mark>
 
 Buildroot ships its own Dockerfile. Run the build from the Buildroot directory
 using it:
