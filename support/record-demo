@@ -43,10 +43,10 @@ STEPS = [
     ("uname -m", GUEST),
     ("touch file", GUEST),
     ("exit", HOST),
+    ("ls -A", HOST),
     ("stat file", HOST),
-    ("linux-arm64-dosh", GUEST),
-    ("uname -m", GUEST),
-    ("exit", HOST),
+    ('linux-arm64-dosh -c "uname -m; rm file"', HOST),
+    ("ls -A", HOST),
     ("clear", HOST),
 ]
 ANSI = re.compile(r"\x1b(\[[0-9;?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()][0-9A-B]|[=>])")
@@ -72,34 +72,36 @@ def read_until(fd, prompt, timeout=120):
             buf += chunk
         text = clean(buf)
         last = text.rsplit("\n", 1)[-1]
-        if last == prompt:
-            return text, first or 0, time.monotonic() - start
+        if re.fullmatch(prompt, last):
+            return text, last, first or 0, time.monotonic() - start
 
 
 def main(directory, output):
     home, cwd = os.path.expanduser("~"), os.path.abspath(directory)
     if cwd == home or cwd.startswith(home + "/"):
         cwd = "~" + cwd[len(home):]
-    prompts = {HOST: "%s@host:%s$ " % (getpass.getuser(), cwd), GUEST: "$ "}
+    user = getpass.getuser()
+    prompts = {HOST: re.escape("%s@host:%s$ " % (user, cwd)),
+               GUEST: re.escape("$ ")}
     pid, fd = pty.fork()
     if pid == 0:
         os.chdir(directory)
         env = dict(os.environ, PS1=PS1, TERM="xterm")
         os.execvpe("bash", ["bash", "--norc", "--noprofile", "-i"], env)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
-    read_until(fd, prompts[HOST])
+    _, first_prompt, _, _ = read_until(fd, prompts[HOST])
     steps = []
     for cmd, prompt in STEPS:
         prompt = prompts[prompt]
         os.write(fd, (cmd + "\n").encode())
-        text, first, done = read_until(fd, prompt)
+        text, prompt, first, done = read_until(fd, prompt)
         lines = text.split("\n")
         # Drop the echo of the command, and the prompt that follows the output.
         assert lines[0].endswith(cmd), lines
         steps.append({"cmd": cmd, "output": lines[1:-1], "first": first,
                       "done": done, "prompt": prompt})
     os.write(fd, b"exit\n")
-    json.dump({"cols": COLS, "rows": ROWS, "prompt": prompts[HOST],
+    json.dump({"cols": COLS, "rows": ROWS, "prompt": first_prompt,
                "steps": steps}, open(output, "w"), indent=1)
 
 
