@@ -92,6 +92,16 @@ a {
   mask-image: url("../images/homebrew.svg");
 }
 
+/* The demo of dosh in a terminal, as large as the content allows. */
+.dosh-demo img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+}
+
 /* Highlight keywords: the theme color on its light tint. */
 mark {
   padding: 0 .15em;
@@ -273,6 +283,7 @@ $dosh-hero: #f3f3f3;
 }
 
 /* Section titles, underlined with the theme color. */
+.dosh-demo,
 .dosh-features,
 .dosh-use-cases {
   margin-top: 2.5rem;
@@ -804,11 +815,17 @@ $dosh-dark-muted: #b3b3b3;
     }
   }
 
+  .dosh-demo,
   .dosh-features,
   .dosh-use-cases {
     > h2 {
       color: #fff;
     }
+  }
+
+  // The terminal is as dark as the page: outline it.
+  .dosh-demo img {
+    box-shadow: 0 0 0 1px $dosh-teal-dark;
   }
 
   .dosh-card {

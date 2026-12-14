@@ -54,6 +54,11 @@ use_cases:
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
 
+<section class="dosh-demo">
+  <h2>How does dosh work?</h2>
+  <img src="{{ '/assets/images/dosh-demo.svg' | relative_url }}" width="704" height="492" alt="A terminal, in an empty directory on an Ubuntu 24.04 host: it writes a docker/Dockerfile from ubuntu:16.04, and runs dosh; in the container, /etc/os-release tells Ubuntu 16.04, whoami tells the user of the host, and pwd tells the same directory; the file touched in the container belongs to the user of the host.">
+</section>
+
 <section class="dosh-features">
   <h2>How does dosh help you?</h2>
   <div class="dosh-grid">
