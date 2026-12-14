@@ -348,6 +348,11 @@ $dosh-hero: #f3f3f3;
   font-size: .8em;
 }
 
+/* Cards of the packages of the visitor's system, as the secondary block. */
+.dosh-card--system {
+  background: $dosh-teal-pale;
+}
+
 /* Secondary block, structured with the lightest tint. */
 .dosh-community {
   display: flex;
@@ -756,6 +761,20 @@ $dosh-dark-muted: #b3b3b3;
       // Rotate the hue back, to keep the colors of the logos.
       filter: invert(1) hue-rotate(180deg);
       opacity: 1;
+    }
+  }
+
+  .dosh-card--system {
+    background: $dosh-teal-dark;
+
+    h3,
+    p,
+    a:not(.btn) {
+      color: #fff;
+    }
+
+    .dosh-card__icon {
+      color: $dosh-teal-pale;
     }
   }
 

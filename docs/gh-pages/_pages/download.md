@@ -268,5 +268,30 @@ $ brew install gportay/dosh/dosh
 
     var hash = location.hash.slice(1);
     select(ids.indexOf(hash) !== -1 ? hash : os || ids[0]);
+
+    // Highlight the cards of the packages of the visitor's system, found by
+    // the extension of their downloads. Some browsers tell the Linux
+    // distribution in their user agent.
+    function highlight(extension) {
+      var link = document.querySelector('.dosh-card a[href$="' + extension + '"]');
+      if (link)
+        link.closest(".dosh-card").classList.add("dosh-card--system");
+    }
+    var distros = [
+      { re: /debian|ubuntu|raspbian|raspberry/i, extension: ".deb" },
+      { re: /fedora/i, extension: ".rpm" },
+      { re: /\barch\b|archlinux|manjaro/i, extension: ".pkg.tar.zst" }
+    ];
+    if (os === "macos") {
+      highlight(".pkg");
+      highlight(".arm64_tahoe.bottle.tar.gz");
+    } else if (os === "linux") {
+      distros.forEach(function (distro) {
+        if (distro.re.test(ua))
+          highlight(distro.extension);
+      });
+      if (/x86_64|amd64/i.test(platform))
+        highlight(".x86_64_linux.bottle.tar.gz");
+    }
   })();
 </script>
