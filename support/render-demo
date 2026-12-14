@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+#
+# Copyright 2026 Gaël PORTAY
+#
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# Render a recorded session as an animated SVG, with CSS keyframes only: every
+# line is drawn once, and appears in time; a cover slides off the commands as
+# they are typed; the lines scroll up once the screen is full.
+#
+# Usage: render-demo SESSION.json OUTPUT.svg
+#
+# The demo of the main page of the web site is made as follows, from an empty
+# directory named demo, once the images are built, not to record the builds,
+# and with the platform helpers of dosh in the PATH:
+#
+#	$ mkdir -p ~/src/demo/docker
+#	$ echo "FROM ubuntu:16.04" >~/src/demo/docker/Dockerfile
+#	$ export PATH="/usr/lib/dosh/bin:$PATH"
+#	$ (cd ~/src/demo && dosh -c true && linux-arm64-dosh -c true)
+#	$ rm -rf ~/src/demo && mkdir ~/src/demo
+#	$ support/record-demo ~/src/demo session.json
+#	$ support/render-demo session.json docs/gh-pages/assets/images/dosh-demo.svg
+import json, sys
+from xml.sax.saxutils import escape
+
+FONT, LINE, CW, PAD, BAR = 14, 18, 8.4, 16, 28
+BG, FG, OUT, PROMPT = "#0d0d0d", "#f2f2f2", "#b3b3b3", "#53b8b8"
+TYPE, ENTER, HOLD = .07, .2, 5
+
+
+def wrap(line, cols):
+    line = line.expandtabs(8)
+    return [line[i:i + cols] for i in range(0, len(line), cols)] or [""]
+
+
+def main(session, output):
+    s = json.load(open(session))
+    cols, rows = s["cols"], s["rows"]
+    lines = []  # (prompt, text, appear, typing start, typing end)
+    t, prompt, cleared = 1, s["prompt"], None
+    for step in s["steps"]:
+        cmd = step["cmd"]
+        # Clear the screen after the pause of the end, before the loop.
+        if cmd == "clear":
+            t += HOLD - .6
+        start = t
+        t += TYPE * len(cmd)
+        appear = start - (HOLD if cmd == "clear" else .6) if lines else 0
+        lines.append((prompt, cmd, appear, start, t))
+        t += ENTER + min(max(step["done"], .1), 2)
+        if cmd == "clear":
+            cleared = t
+            t += .5
+            break
+        for out in step["output"]:
+            for row in wrap(out, cols):
+                lines.append(("", row, t, None, None))
+        prompt = step["prompt"]
+        t += .6 + min(.12 * len(step["output"]), 1.6)
+    # The prompt that follows the last command, as the screen ends with it.
+    if cleared is None:
+        lines.append((prompt, "", t - .6, None, None))
+        t += HOLD
+    total = t
+
+    def pct(x):
+        return "%.2f%%" % (100 * x / total)
+
+    width = cols * CW + 2 * PAD
+    height = rows * LINE + 2 * PAD + BAR
+    css, body = [], []
+    css.append("text{font:%dpx ui-monospace,SFMono-Regular,Menlo,Consolas,"
+               "'DejaVu Sans Mono',monospace;fill:%s;white-space:pre}"
+               ".o{fill:%s}.p{fill:%s}"
+               "g,rect{animation:%gs step-end infinite}"
+               % (FONT, FG, OUT, PROMPT, total))
+    scroll = []
+    for i, (p, text, appear, ts, te) in enumerate(lines):
+        y = PAD + (i + 1) * LINE - 5
+        n = len(p) + len(text)
+        attrs = ' y="%d"' % y
+        if n:
+            attrs += ' textLength="%g"' % (n * CW)
+        if p:
+            content = '<tspan class="p">%s</tspan>%s' % (escape(p), escape(text))
+        else:
+            content = escape(text)
+        cls = "" if p else ' class="o"'
+        item = '<text x="%d"%s%s>%s</text>' % (PAD, cls, attrs, content)
+        if ts is not None and text:
+            # The cover of the command, slid off a character at a time.
+            x = PAD + len(p) * CW
+            item += ('<rect x="%g" y="%d" width="%g" height="%d" fill="%s" '
+                     'style="animation-name:c%d"/>'
+                     % (x, y - LINE + 5, len(text) * CW + 1, LINE, BG, i))
+            css.append("@keyframes c%d{%s{transform:none;animation-timing-"
+                       "function:steps(%d,end)}%s{transform:translateX(%gpx)}}"
+                       % (i, pct(ts), len(text), pct(te), len(text) * CW + 1))
+        if appear > 0:
+            item = '<g style="animation-name:a%d">%s</g>' % (i, item)
+            css.append("@keyframes a%d{0%%{opacity:0}%s{opacity:1}}"
+                       % (i, pct(appear)))
+        body.append(item)
+        if i >= rows:
+            scroll.append("%s{transform:translateY(%dpx)}"
+                          % (pct(appear), -(i - rows + 1) * LINE))
+    if cleared is not None:
+        scroll.append("%s{opacity:0}" % pct(cleared))
+    css.append("@keyframes s{0%%{transform:none}%s}" % "".join(scroll))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %g %d" '
+           'width="%g" height="%d" role="img"><title>dosh demo</title>'
+           '<style>%s</style>'
+           '<rect width="100%%" height="100%%" rx="8" fill="%s"/>'
+           '<circle cx="20" cy="16" r="5" fill="#ff5f56"/>'
+           '<circle cx="36" cy="16" r="5" fill="#ffbd2e"/>'
+           '<circle cx="52" cy="16" r="5" fill="#27c93f"/>'
+           '<svg y="%d" height="%d"><g style="animation-name:s">%s</g></svg>'
+           '</svg>\n'
+           % (width, height, width, height, "".join(css), BG,
+              BAR, height - BAR, "".join(body)))
+    open(output, "w").write(svg)
+    print("%d lines, %.1fs, %d bytes" % (len(lines), total, len(svg)))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

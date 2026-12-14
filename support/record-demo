@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+#
+# Copyright 2026 Gaël PORTAY
+#
+# SPDX-License-Identifier: LGPL-2.1-or-later
+#
+# Record a dosh session in a pseudo-terminal: type each command, and save
+# its output and its timings as JSON.
+#
+# Usage: record-demo DIRECTORY SESSION.json
+#
+# The demo of the main page of the web site is made as follows, from an empty
+# directory named demo, once the images are built, not to record the builds,
+# and with the platform helpers of dosh in the PATH:
+#
+#	$ mkdir -p ~/src/demo/docker
+#	$ echo "FROM ubuntu:16.04" >~/src/demo/docker/Dockerfile
+#	$ export PATH="/usr/lib/dosh/bin:$PATH"
+#	$ (cd ~/src/demo && dosh -c true && linux-arm64-dosh -c true)
+#	$ rm -rf ~/src/demo && mkdir ~/src/demo
+#	$ support/record-demo ~/src/demo session.json
+#	$ support/render-demo session.json docs/gh-pages/assets/images/dosh-demo.svg
+import fcntl, getpass, json, os, pty, re, select, struct, sys, termios, time
+
+COLS, ROWS = 80, 24
+# The prompts: Debian's on the host, as user@host:directory$, without the name
+# of the machine; the default one of dash in the container.
+HOST, GUEST = "host", "guest"
+PS1 = "\\u@host:\\w\\$ "
+STEPS = [
+    ("ls -A", HOST),
+    ("cat /etc/os-release", HOST),
+    ("whoami", HOST),
+    ("pwd", HOST),
+    ("uname -m", HOST),
+    ("mkdir docker", HOST),
+    ('echo "FROM ubuntu:16.04" >docker/Dockerfile', HOST),
+    ("dosh", GUEST),
+    ("cat /etc/os-release", GUEST),
+    ("whoami", GUEST),
+    ("pwd", GUEST),
+    ("ls -A", GUEST),
+    ("uname -m", GUEST),
+    ("touch file", GUEST),
+    ("exit", HOST),
+    ("stat file", HOST),
+    ("linux-arm64-dosh", GUEST),
+    ("uname -m", GUEST),
+    ("exit", HOST),
+    ("clear", HOST),
+]
+ANSI = re.compile(r"\x1b(\[[0-9;?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()][0-9A-B]|[=>])")
+
+
+def clean(data):
+    text = ANSI.sub("", data).replace("\r\n", "\n").replace("\r", "")
+    return text
+
+
+def read_until(fd, prompt, timeout=120):
+    buf, first, start = "", None, time.monotonic()
+    while True:
+        if time.monotonic() - start > timeout:
+            sys.exit("timeout waiting for %r in %r" % (prompt, buf))
+        r, _, _ = select.select([fd], [], [], 0.05)
+        if r:
+            chunk = os.read(fd, 65536).decode(errors="replace")
+            if not chunk:
+                sys.exit("eof")
+            if first is None:
+                first = time.monotonic() - start
+            buf += chunk
+        text = clean(buf)
+        last = text.rsplit("\n", 1)[-1]
+        if last == prompt:
+            return text, first or 0, time.monotonic() - start
+
+
+def main(directory, output):
+    home, cwd = os.path.expanduser("~"), os.path.abspath(directory)
+    if cwd == home or cwd.startswith(home + "/"):
+        cwd = "~" + cwd[len(home):]
+    prompts = {HOST: "%s@host:%s$ " % (getpass.getuser(), cwd), GUEST: "$ "}
+    pid, fd = pty.fork()
+    if pid == 0:
+        os.chdir(directory)
+        env = dict(os.environ, PS1=PS1, TERM="xterm")
+        os.execvpe("bash", ["bash", "--norc", "--noprofile", "-i"], env)
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
+    read_until(fd, prompts[HOST])
+    steps = []
+    for cmd, prompt in STEPS:
+        prompt = prompts[prompt]
+        os.write(fd, (cmd + "\n").encode())
+        text, first, done = read_until(fd, prompt)
+        lines = text.split("\n")
+        # Drop the echo of the command, and the prompt that follows the output.
+        assert lines[0].endswith(cmd), lines
+        steps.append({"cmd": cmd, "output": lines[1:-1], "first": first,
+                      "done": done, "prompt": prompt})
+    os.write(fd, b"exit\n")
+    json.dump({"cols": COLS, "rows": ROWS, "prompt": prompts[HOST],
+               "steps": steps}, open(output, "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
