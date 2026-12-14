@@ -5,7 +5,7 @@ excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux
 ---
 
 ## Windows Subsystem for Linux {#wsl}
-{: data-tab="WSL"}
+{: data-tab="WSL" data-icon="fab fa-windows"}
 
 Install [Docker Desktop for Windows] first, and then Ubuntu with
 `wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
@@ -17,7 +17,7 @@ $ sudo apt install ./dosh_9_all.deb
 ```
 
 ## GNU/Linux {#linux}
-{: data-tab="Linux"}
+{: data-tab="Linux" data-icon="fab fa-linux"}
 
 Install [Docker Engine], and download the package of your distribution:
 
@@ -76,6 +76,7 @@ $ sudo make install
 ```
 
 ## macOS
+{: data-icon="fab fa-apple"}
 
 Install [Docker Desktop for Mac], and download the package:
 
@@ -111,6 +112,7 @@ blocks it if opened in Finder. Install it from a terminal, as above, or allow
 it in **System Settings** › **Privacy & Security** › **Open Anyway**.
 
 ## Homebrew
+{: data-icon="dosh-icon dosh-icon--homebrew"}
 
 Install [Docker Engine] on GNU/Linux, or [Docker Desktop for Mac] on macOS, and
 the third-party package manager [Homebrew]. Then, download the bottle of your
@@ -198,6 +200,13 @@ $ brew install gportay/dosh/dosh
         tab.textContent = "";
         tab.appendChild(long);
         tab.appendChild(short);
+      }
+      // Show the logo of the system before its name, if the section says so.
+      if (h.dataset.icon) {
+        var icon = document.createElement("i");
+        icon.className = "dosh-tabs__icon " + h.dataset.icon;
+        icon.setAttribute("aria-hidden", "true");
+        tab.insertBefore(icon, tab.firstChild);
       }
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", h.id + "-panel");

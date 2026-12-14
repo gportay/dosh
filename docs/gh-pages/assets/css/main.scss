@@ -88,6 +88,10 @@ a {
   mask-image: url("../images/readthedocs.svg");
 }
 
+.dosh-icon--homebrew {
+  mask-image: url("../images/homebrew.svg");
+}
+
 /* Highlight keywords: the theme color on its light tint. */
 mark {
   padding: 0 .15em;
@@ -558,6 +562,10 @@ $dosh-hero: #f3f3f3;
     outline: 2px solid $dosh-teal;
     outline-offset: -2px;
   }
+}
+
+.dosh-tabs__icon {
+  margin-right: .375em;
 }
 
 .dosh-tabs__short {
