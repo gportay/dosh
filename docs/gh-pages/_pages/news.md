@@ -68,8 +68,17 @@ collection of unused images. See the [CHANGELOG][changelog-8] for details.
 
 Grab the [dosh 8 release][release-8].
 
+## CQFD
+{: .dosh-news__origin}
+
+dosh takes its inspiration from [CQFD][cqfd], which replaces the virtual
+machines that build the projects for a specific system with containers; dosh
+drops the configuration file and directories of CQFD, and uses only a
+`Dockerfile`.
+
 [GitHub Pages]: https://pages.github.com/
 [compatibility]: {{ "/compatibility/" | relative_url }}
+[cqfd]: https://github.com/savoirfairelinux/cqfd
 [containerd]: https://github.com/containerd/containerd
 [nerdctl]: https://github.com/containerd/nerdctl
 [Read the Docs]: https://dosh.readthedocs.io/

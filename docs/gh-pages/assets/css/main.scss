@@ -446,6 +446,40 @@ $dosh-hero: #f3f3f3;
     margin-top: 1.5rem;
   }
 
+  // The origin of dosh, where the line starts: the line hides below its
+  // label.
+  > h2.dosh-news__origin {
+    position: relative;
+
+    &::after {
+      position: absolute;
+      top: 100%;
+      left: calc(50% - 2px);
+      width: 4px;
+      height: 3rem;
+      background: #fff;
+      content: "";
+    }
+
+    ~ * {
+      position: relative;
+
+      &::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(-2rem - 3px);
+        width: 4px;
+        background: #fff;
+        content: "";
+      }
+
+      &:last-child::before {
+        bottom: -2em;
+      }
+    }
+  }
+
   > h3 {
     position: relative;
     margin-top: 2.5rem;
@@ -606,6 +640,13 @@ $dosh-dark-muted: #b3b3b3;
 @mixin dosh-dark {
   .dosh-news .page__content {
     border-left-color: $dosh-teal-dark;
+
+    > h2.dosh-news__origin {
+      &::after,
+      ~ *::before {
+        background: $dosh-dark-bg;
+      }
+    }
 
     > h3 {
       &::before {
