@@ -527,6 +527,8 @@ $dosh-hero: #f3f3f3;
 }
 
 .dosh-tabs__tab {
+  // Spread the tabs over the whole width of the content.
+  flex: 1 1 auto;
   margin-bottom: -2px;
   padding: .5rem 1rem;
   border: 0;
