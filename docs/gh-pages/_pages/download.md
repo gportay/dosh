@@ -41,7 +41,7 @@ Install [Docker Engine], and download the package of your distribution:
     </div>
   </article>
   <article class="dosh-card">
-    <i class="dosh-card__icon fab fa-linux" aria-hidden="true"></i>
+    <i class="dosh-card__icon fab fa-arch-linux" aria-hidden="true"></i>
     <h3>Arch Linux, Manjaro</h3>
     <p>Arch Linux package<br><code>dosh-9-1-any.pkg.tar.zst</code></p>
     <div class="dosh-card__actions">
