@@ -5,8 +5,6 @@ main:
     url: /getting-started/
   - title: "Download"
     url: /download/
-  - title: "Documentation"
-    url: https://dosh.readthedocs.io/
   - title: "FAQ"
     url: /faq/
   - title: "Support"
