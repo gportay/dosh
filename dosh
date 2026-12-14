@@ -905,6 +905,58 @@ is_shopt() {
 	return 1
 }
 
+is_long_shopt() {
+	local dosh
+
+	dosh="${shell=$DOSHELL}"
+	dosh="${dosh##*/}"
+
+	# sh: no long options
+
+	# bash (specific, but --help, --verbose and --version, which are dosh
+	# options)
+	if [ "$dosh" == "bash" ] && [[ "$1" =~ ^--(debug|debugger|dump-po-strings|dump-strings|login|noediting|noprofile|norc|posix|pretty-print|restricted)$ ]]
+	then
+		return 0
+	fi
+
+	# dash: no long options
+
+	# zsh (specific, any option name, with or without the no prefix, but the
+	# dosh options, which are parsed first)
+	if [ "$dosh" == "zsh" ] && [[ "$1" =~ ^--[[:alnum:]][[:alnum:]_-]*$ ]]
+	then
+		return 0
+	fi
+
+	return 1
+}
+
+is_long_shopt_argument() {
+	local dosh
+
+	dosh="${shell=$DOSHELL}"
+	dosh="${dosh##*/}"
+
+	# sh: no long options
+
+	# bash (specific)
+	if [ "$dosh" == "bash" ] && [[ "$1" =~ ^--(init-file|rcfile)$ ]]
+	then
+		return 0
+	fi
+
+	# dash: no long options
+
+	# zsh (specific)
+	if [ "$dosh" == "zsh" ] && [[ "$1" =~ ^--(emulate)$ ]]
+	then
+		return 0
+	fi
+
+	return 1
+}
+
 is_shopt_argument() {
 	local dosh
 
@@ -1000,6 +1052,20 @@ do
 	then
 		shopts+=("$1")
 		eval "opt_${1:1:1}=1"
+	# It is a long shell option with argument (i.e. --rcfile file, --emulate
+	# sh...)
+	elif is_long_shopt_argument "$1"
+	then
+		shopts+=("$1")
+		if [ $# -gt 1 ]
+		then
+			shopts+=("$2")
+			shift
+		fi
+	# It is a long shell option without argument (i.e. --login, --norc...)
+	elif is_long_shopt "$1"
+	then
+		shopts+=("$1")
 	# It is a shell option with argument (i.e. -o errexit, +o verbose...)
 	elif is_shopt_argument "$1"
 	then

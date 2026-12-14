@@ -1217,6 +1217,50 @@ else
 fi
 echo
 
+run "Test specific bash options (long form)"
+if echo 'echo "$0" "$@"; shopt -q login_shell && echo login' | \
+   DOSHELL=/bin/bash dosh --login -s one two three | tee /dev/stderr | \
+   tail -n 2 | diff - <(echo "/bin/bash one two three"; echo login)
+then
+	ok
+else
+	ko
+fi
+echo
+
+run "Test specific zsh options (long form)"
+if echo 'echo "$0" "$@"; [[ -o login ]] && echo login' | \
+   DOSHELL=/bin/zsh dosh --login -s one two three | tee /dev/stderr | \
+   tail -n 2 | diff - <(echo "/bin/zsh one two three"; echo login)
+then
+	ok
+else
+	ko
+fi
+echo
+
+run "Test specific bash options (long form with argument)"
+if echo 'echo "$0" "$@"' | \
+   DOSHELL=/bin/bash dosh --rcfile /dev/null -s one two three | tee /dev/stderr | \
+   tail -n 1 | diff - <(echo "/bin/bash one two three")
+then
+	ok
+else
+	ko
+fi
+echo
+
+run "Test specific zsh options (long form with argument)"
+if echo 'emulate; echo "$0" "$@"' | \
+   DOSHELL=/bin/zsh dosh --emulate sh -s one two three | tee /dev/stderr | \
+   tail -n 2 | diff - <(echo sh; echo "/bin/zsh one two three")
+then
+	ok
+else
+	ko
+fi
+echo
+
 run "Test series of short options"
 if dosh -ec 'echo "$-"' | tee /dev/stderr | grep -q 'e'
 then
