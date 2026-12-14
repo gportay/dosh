@@ -47,6 +47,10 @@ STEPS = [
     ("stat file", HOST),
     ('linux-arm64-dosh -c "uname -m; rm file"', HOST),
     ("ls -A", HOST),
+    ("docker shell", GUEST),
+    ('echo "$0" "$@"', GUEST),
+    ("exit", HOST),
+    ("docker bash -s one two three <<<'echo $0 $@'", HOST),
     ("clear", HOST),
 ]
 ANSI = re.compile(r"\x1b(\[[0-9;?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()][0-9A-B]|[=>])")
