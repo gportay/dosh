@@ -74,6 +74,15 @@ a {
   white-space: nowrap;
 }
 
+/*
+ * Frame the links and the buttons on keyboard focus only, not once clicked or
+ * tapped, as the theme does on any focus.
+ */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: 0;
+}
+
 /* Logos missing from Font Awesome, in the color of the text. */
 .dosh-icon {
   display: inline-block;
@@ -179,6 +188,13 @@ mark {
     border: 0;
     cursor: pointer;
 
+    // Frame the button on keyboard focus with the theme color.
+    &:focus-visible {
+      border-radius: .25rem;
+      outline: 2px solid $dosh-teal;
+      outline-offset: -2px;
+    }
+
     svg {
       width: 1.125em;
       height: 1.125em;
@@ -273,12 +289,6 @@ $dosh-hero: #f3f3f3;
   // No shadow frame on hover, as the theme does for the linked images.
   a:not(.btn):hover img {
     box-shadow: none;
-  }
-
-  // No frame when the logos are clicked or dragged; only for the keyboard.
-  a:focus:not(:focus-visible),
-  .splide__slide:focus:not(:focus-visible) {
-    outline: 0;
   }
 }
 
@@ -563,11 +573,7 @@ $dosh-hero: #f3f3f3;
     color: $dosh-black;
   }
 
-  // Frame the tab on keyboard focus only, not once clicked or tapped.
-  &:focus {
-    outline: 0;
-  }
-
+  // Frame the tab on keyboard focus with the theme color.
   &:focus-visible {
     border-radius: .25rem;
     outline: 2px solid $dosh-teal;
