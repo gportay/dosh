@@ -1,0 +1,45 @@
+<!-- The button of the menu switching between the light and dark modes -->
+<script>
+  (function () {
+    var nav = document.querySelector(".greedy-nav");
+    var toggle = document.querySelector(".greedy-nav__toggle");
+    if (!nav || !toggle)
+      return;
+    var root = document.documentElement;
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "dosh-theme-toggle";
+    nav.insertBefore(button, toggle);
+
+    var sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4" fill="currentColor"/>' +
+      '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41' +
+      'M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+
+    function dark() {
+      var theme = root.getAttribute("data-theme");
+      return theme ? theme === "dark" : media.matches;
+    }
+
+    function update() {
+      var label = dark() ? "Switch to light mode" : "Switch to dark mode";
+      button.innerHTML = dark() ? sun : '<i class="fas fa-fw fa-moon" aria-hidden="true"></i>';
+      button.title = label;
+      button.setAttribute("aria-label", label);
+    }
+
+    button.addEventListener("click", function () {
+      var theme = dark() ? "light" : "dark";
+      root.setAttribute("data-theme", theme);
+      try {
+        localStorage.setItem("dosh-theme", theme);
+      } catch (e) {
+      }
+      update();
+    });
+    media.addEventListener("change", update);
+    update();
+  })();
+</script>

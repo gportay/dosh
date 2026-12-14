@@ -7,3 +7,13 @@
 <!-- The ICO for the older browsers, and the SVG for the others -->
 <link rel="icon" href="{{ '/assets/images/favicon.ico' | relative_url }}" sizes="16x16 32x32 48x48">
 <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+
+<!-- The color scheme chosen with the button of the menu, before the page shows -->
+<script>
+  try {
+    var theme = localStorage.getItem("dosh-theme");
+    if (theme === "dark" || theme === "light")
+      document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {
+  }
+</script>

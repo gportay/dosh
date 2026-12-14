@@ -145,6 +145,32 @@ mark {
   .greedy-nav button.close .navicon {
     background: transparent;
   }
+
+  /*
+   * The button switching between the light and dark modes, before the menu
+   * button. The menu folds its links in the room left by the title, and does
+   * not account for that button; the title leaves it room.
+   */
+  .greedy-nav:has(.dosh-theme-toggle) .site-title {
+    margin-right: calc(#{$nav-toggle-height} + 2rem);
+  }
+
+  .dosh-theme-toggle {
+    flex: none;
+    align-self: center;
+    width: $nav-toggle-height;
+    height: $nav-toggle-height;
+    margin-left: 1rem;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+
+    svg {
+      width: 1.125em;
+      height: 1.125em;
+      vertical-align: middle;
+    }
+  }
 }
 
 /* Light grey hero, with black text, as the sections of www.rtone.fr. */
@@ -567,8 +593,9 @@ $dosh-hero: #f3f3f3;
 }
 
 /*
- * Dark mode, following the system preference: the logo on a dark
- * background, white titles, and the light tints for the links and buttons.
+ * Dark mode, following the system preference unless the button of the menu
+ * chooses a color scheme: the logo on a dark background, white titles, and the
+ * light tints for the links and buttons.
  */
 $dosh-dark-bg: #0d0d0d;
 $dosh-dark-surface: #1a1a1a;
@@ -576,7 +603,7 @@ $dosh-dark-border: #333;
 $dosh-dark-text: #e6e6e6;
 $dosh-dark-muted: #b3b3b3;
 
-@media (prefers-color-scheme: dark) {
+@mixin dosh-dark {
   .dosh-news .page__content {
     border-left-color: $dosh-teal-dark;
 
@@ -671,6 +698,12 @@ $dosh-dark-muted: #b3b3b3;
     .greedy-nav button {
       background: $dosh-teal;
       color: $dosh-black;
+    }
+
+    // The colors of the light mode, reversed.
+    .greedy-nav .dosh-theme-toggle {
+      background: $dosh-dark-bg;
+      color: $dosh-teal;
     }
 
     .greedy-nav .hidden-links {
@@ -798,7 +831,9 @@ $dosh-dark-muted: #b3b3b3;
     color: $dosh-dark-muted;
 
     @media (max-width: 600px) {
-      border-bottom-color: $dosh-dark-border;
+      &:not([aria-selected="true"]) {
+        border-bottom-color: $dosh-dark-border;
+      }
     }
 
     &:hover {
@@ -820,4 +855,14 @@ $dosh-dark-muted: #b3b3b3;
       color: #fff;
     }
   }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    @include dosh-dark;
+  }
+}
+
+html[data-theme="dark"] {
+  @include dosh-dark;
 }
