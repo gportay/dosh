@@ -57,6 +57,23 @@ a {
   }
 }
 
+/*
+ * Hide the text for the screen readers, such as the labels of the copy to
+ * clipboard buttons, and of the permalinks of the headings: the theme relies on
+ * the class sr-only of Font Awesome, which Font Awesome 7 does not have.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+
 /* Highlight keywords: the theme color on its light tint. */
 mark {
   padding: 0 .15em;
