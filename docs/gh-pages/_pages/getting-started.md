@@ -62,6 +62,7 @@ sources keep one `Dockerfile` per task:
 | `docker/deb/`               | the Debian package              |
 | `docker/rpm/`               | the RPM package                 |
 | `docker/pkg/`               | the Arch Linux package          |
+| `docker/brew/`              | the Homebrew bottle             |
 
 For example, to build the documentation:
 
