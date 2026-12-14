@@ -11,7 +11,7 @@ excerpt: >-
 header:
   overlay_color: "#F3F3F3"
   actions:
-    - label: "Download"
+    - label: "<i class='fas fa-fw fa-download'></i> Download"
       url: "/download/"
     - label: "<i class='dosh-icon dosh-icon--readthedocs' aria-hidden='true'></i> Documentation"
       url: "https://dosh.readthedocs.io/"
