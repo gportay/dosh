@@ -56,7 +56,7 @@ use_cases:
 
 <section class="dosh-demo">
   <h2>How does dosh work?</h2>
-  <img src="{{ '/assets/images/dosh-demo.svg' | relative_url }}" width="704" height="492" alt="A terminal, in an empty directory on an Ubuntu 24.04 host: it writes a docker/Dockerfile from ubuntu:16.04, and runs dosh; in the container, /etc/os-release tells Ubuntu 16.04, whoami tells the user of the host, and pwd tells the same directory; the file touched in the container belongs to the user of the host.">
+  <img src="{{ '/assets/images/dosh-demo.svg' | relative_url }}" width="704" height="492" alt="A terminal, in an empty directory on an Ubuntu 24.04 x86_64 host: it writes a docker/Dockerfile from ubuntu:16.04, and runs dosh; in the container, /etc/os-release tells Ubuntu 16.04, whoami tells the user of the host, pwd tells the same directory, ls -A lists the docker directory, and uname -m tells x86_64; the file touched in the container belongs to the user of the host; then, uname -m tells aarch64 in the container of linux-arm64-dosh.">
 </section>
 
 <section class="dosh-features">
