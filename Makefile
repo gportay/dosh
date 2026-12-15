@@ -40,6 +40,32 @@ serve: .SHELLFLAGS = --dockerfile docker/jekyll/Dockerfile -c
 serve:
 	cd docs/gh-pages && bundle exec jekyll serve --host 0.0.0.0 --livereload --destination /tmp/_site
 
+.PHONY: demo
+demo: DEMO_DIRECTORY ?= $(HOME)/demo
+demo: PATH := /usr/lib/dosh/bin:$(PATH)
+demo:
+	mkdir -p $(DEMO_DIRECTORY)/docker
+	echo "FROM ubuntu:16.04" >$(DEMO_DIRECTORY)/docker/Dockerfile
+	-cd $(DEMO_DIRECTORY) && dosh --rmi
+	-cd $(DEMO_DIRECTORY) && linux-arm64-dosh --rmi
+	rm $(DEMO_DIRECTORY)/docker/Dockerfile
+	rmdir $(DEMO_DIRECTORY)/docker
+	-docker rmi ubuntu:16.04
+	support/record-demo $(DEMO_DIRECTORY) dosh-demo.json
+	support/render-demo dosh-demo.json docs/gh-pages/assets/images/dosh-demo.svg
+
+.PHONY: demo-wsl
+demo-wsl: DEMO_DIRECTORY ?= $(HOME)/demo
+demo-wsl:
+	mkdir -p $(DEMO_DIRECTORY)/docker
+	echo "FROM fedora:45" >$(DEMO_DIRECTORY)/docker/Dockerfile
+	-cd $(DEMO_DIRECTORY) && dosh --rmi
+	rm $(DEMO_DIRECTORY)/docker/Dockerfile
+	rmdir $(DEMO_DIRECTORY)/docker
+	-docker rmi fedora:45
+	support/record-demo --wsl $(DEMO_DIRECTORY) dosh-demo-wsl.json
+	support/render-demo dosh-demo-wsl.json docs/gh-pages/assets/images/dosh-demo-wsl.svg
+
 .PHONY: install-world
 install-world: install-all
 install-world: install-linux-amd64-dosh
@@ -379,6 +405,7 @@ clean:
 	rm -f rpmbuild/SPECS/*.spec rpmbuild/SRPMS/*.rpm \
 	      rpmbuild/RPMS/*/*.rpm
 	rm -f dosh--*.bottle.tar.gz
+	rm -f dosh-demo.json dosh-demo-wsl.json
 
 .PHONY: mrproper
 mrproper: clean

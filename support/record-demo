@@ -7,7 +7,12 @@
 # Record a dosh session in a pseudo-terminal: type each command, and save
 # its output and its timings as JSON.
 #
-# Usage: record-demo DIRECTORY SESSION.json
+# Usage: record-demo [--wsl] DIRECTORY SESSION.json
+#
+# With --wsl, run in WSL on Windows: the session starts in PowerShell, enters
+# WSL, and runs dosh on Fedora:
+#
+#	$ make demo-wsl
 #
 # The demo of the main page of the web site is made as follows, from an empty
 # directory named demo, once the images are built, not to record the builds,
@@ -20,7 +25,12 @@
 #	$ rm -rf ~/src/demo && mkdir ~/src/demo
 #	$ support/record-demo ~/src/demo session.json
 #	$ support/render-demo session.json docs/gh-pages/assets/images/dosh-demo.svg
-import fcntl, getpass, json, os, pty, re, select, struct, sys, termios, time
+#
+# Or, all at once:
+#
+#	$ make demo
+import fcntl, getpass, json, os, pty, re, select, struct, subprocess, sys
+import termios, time
 
 COLS, ROWS = 80, 24
 # The prompts: Debian's on the host, as user@host:directory$, without the name
@@ -48,10 +58,29 @@ STEPS = [
     ("ls -lA", HOST),
     ("clear", HOST),
 ]
+# The steps of the demo of WSL: the prompts are the ones of PowerShell, of the
+# WSL distribution (Ubuntu's), and of sh on Fedora (bash).
+WINDOWS = "windows"
+WSL_STEPS = [
+    ("wsl --cd %(directory)s", HOST),
+    (". /etc/os-release && echo $PRETTY_NAME $USER $PWD", HOST),
+    ("mkdir docker", HOST),
+    ('echo "FROM fedora:45" >docker/Dockerfile', HOST),
+    ("dosh", GUEST),
+    (". /etc/os-release && echo $PRETTY_NAME $USER $PWD", GUEST),
+    ("exit", HOST),
+    ("rm docker/Dockerfile && rmdir docker", HOST),
+    ("exit", WINDOWS),
+    ("clear", WINDOWS),
+]
+WSL_PROMPTS = {WINDOWS: r"PS [^\n>]*> ",
+               HOST: r"[^\s@]+@[^\s:]+:[^\n]*\$ ",
+               GUEST: r"sh-[0-9.]+\$ "}
 ANSI = re.compile(r"\x1b(\[[0-9;?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()][0-9A-B]|[=>])")
 
 
 MOVE = re.compile(r"\x1b\[(\d*)([AB])")
+RIGHT = re.compile(r"\x1b\[(\d*)C")
 
 
 def clean(data):
@@ -61,7 +90,10 @@ def clean(data):
     text, below = "", []
     parts = MOVE.split(data.replace("\r\n", "\n"))
     for i in range(0, len(parts), 3):
-        part = ANSI.sub("", parts[i]).replace("\r", "")
+        # The console of Windows moves the cursor right instead of writing
+        # spaces.
+        part = RIGHT.sub(lambda m: " " * max(int(m.group(1) or 1), 1), parts[i])
+        part = ANSI.sub("", part).replace("\r", "")
         if part:
             text += part
             below = []
@@ -99,37 +131,65 @@ def read_until(fd, prompt, timeout=120):
         text = clean(buf)
         last = text.rsplit("\n", 1)[-1]
         if re.fullmatch(prompt, last):
-            return text, last, first or 0, time.monotonic() - start
+            return text, last, first or 0, time.monotonic() - start, buf
 
 
-def main(directory, output):
+def windows_home():
+    # Start PowerShell in the folder of the user on Windows, not in the
+    # directory of WSL, which it shows as a network path.
+    out = subprocess.run(["powershell.exe", "-NoProfile", "-Command",
+                          "$env:USERPROFILE"], cwd="/mnt/c",
+                         capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["wslpath", "-u", out.strip()], capture_output=True,
+                          text=True, check=True).stdout.strip()
+
+
+def main(directory, output, wsl=False):
     home, cwd = os.path.expanduser("~"), os.path.abspath(directory)
     if cwd == home or cwd.startswith(home + "/"):
         cwd = "~" + cwd[len(home):]
     user = getpass.getuser()
-    prompts = {HOST: re.escape("%s@host:%s$ " % (user, cwd)),
-               GUEST: re.escape("$ ")}
+    if wsl:
+        prompts, start = WSL_PROMPTS, WINDOWS
+        # The option --cd of wsl takes ~ alone, or an absolute path.
+        steps_ = [(cmd % {"directory": os.path.abspath(directory)}, p)
+                  for cmd, p in WSL_STEPS]
+        # Without PSReadLine, PowerShell echoes the commands as they are typed.
+        argv = ["powershell.exe", "-NoLogo", "-NoProfile", "-NoExit",
+                "-Command", "Remove-Module PSReadLine"]
+        directory = windows_home()
+    else:
+        prompts = {HOST: re.escape("%s@host:%s$ " % (user, cwd)),
+                   GUEST: re.escape("$ ")}
+        start, steps_ = HOST, STEPS
+        argv = ["bash", "--norc", "--noprofile", "-i"]
     pid, fd = pty.fork()
     if pid == 0:
         os.chdir(directory)
         env = dict(os.environ, PS1=PS1, TERM="xterm")
-        os.execvpe("bash", ["bash", "--norc", "--noprofile", "-i"], env)
+        os.execvpe(argv[0], argv, env)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", ROWS, COLS, 0, 0))
-    _, first_prompt, _, _ = read_until(fd, prompts[HOST])
+    _, first_prompt, _, _, _ = read_until(fd, prompts[start])
     steps = []
-    for cmd, prompt in STEPS:
+    for cmd, prompt in steps_:
         prompt = prompts[prompt]
-        os.write(fd, (cmd + "\n").encode())
-        text, prompt, first, done = read_until(fd, prompt)
+        os.write(fd, (cmd + "\r").encode())
+        text, prompt, first, done, raw = read_until(fd, prompt)
         lines = text.split("\n")
         # Drop the echo of the command, and the prompt that follows the output.
-        assert lines[0].endswith(cmd), lines
+        if not lines[0].endswith(cmd):
+            print("warning: %r: unexpected echo %r" % (cmd, lines[0]),
+                  file=sys.stderr)
+        # Keep the raw output, to fix the cleaning if it shows wrong.
         steps.append({"cmd": cmd, "output": lines[1:-1], "first": first,
-                      "done": done, "prompt": prompt})
-    os.write(fd, b"exit\n")
+                      "done": done, "prompt": prompt, "raw": raw})
+    os.write(fd, b"exit\r")
     json.dump({"cols": COLS, "rows": ROWS, "prompt": first_prompt,
                "steps": steps}, open(output, "w"), indent=1)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    if sys.argv[1:2] == ["--wsl"]:
+        main(sys.argv[2], sys.argv[3], wsl=True)
+    else:
+        main(sys.argv[1], sys.argv[2])
