@@ -28,36 +28,58 @@ COLS, ROWS = 80, 24
 HOST, GUEST = "host", "guest"
 PS1 = "\\u@host:\\w\\$ "
 STEPS = [
-    ("ls -A", HOST),
-    ("cat /etc/os-release", HOST),
-    ("whoami", HOST),
-    ("pwd", HOST),
-    ("uname -m", HOST),
-    ("mkdir docker", HOST),
+    ("source /etc/os-release && echo $PRETTY_NAME $USER $PWD", HOST),
+    ("ls -lA", HOST),
+    ('mkdir docker', HOST),
     ('echo "FROM ubuntu:16.04" >docker/Dockerfile', HOST),
     ("dosh", GUEST),
-    ("cat /etc/os-release", GUEST),
-    ("whoami", GUEST),
-    ("pwd", GUEST),
-    ("ls -A", GUEST),
-    ("uname -m", GUEST),
-    ("touch file", GUEST),
+    (". /etc/os-release && echo $PRETTY_NAME $USER $PWD", GUEST),
+    ("ls -lA; touch file", GUEST),
     ("exit", HOST),
-    ("ls -A", HOST),
-    ("stat file", HOST),
+    ("ls -lA", HOST),
+    ("uname -m", HOST),
     ('linux-arm64-dosh -c "uname -m; rm file"', HOST),
-    ("ls -A", HOST),
+    ("ls -lA; cat file", HOST),
     ("docker shell", GUEST),
     ('echo "$0" "$@"', GUEST),
     ("exit", HOST),
-    ("docker bash -s one two three <<<'echo $0 $@'", HOST),
+    ("docker bash -s one two three <<<'echo \"$0\" \"$@\"'", HOST),
+    ('rm docker/Dockerfile && rmdir docker', HOST),
+    ("ls -lA", HOST),
     ("clear", HOST),
 ]
 ANSI = re.compile(r"\x1b(\[[0-9;?]*[ -/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)|[()][0-9A-B]|[=>])")
 
 
+MOVE = re.compile(r"\x1b\[(\d*)([AB])")
+
+
 def clean(data):
-    text = ANSI.sub("", data).replace("\r\n", "\n").replace("\r", "")
+    # Move the cursor up and down as the terminal does: the lines written
+    # after moving up redraw the lines below the cursor (i.e. the progress of
+    # docker build).
+    text, below = "", []
+    parts = MOVE.split(data.replace("\r\n", "\n"))
+    for i in range(0, len(parts), 3):
+        part = ANSI.sub("", parts[i]).replace("\r", "")
+        if part:
+            text += part
+            below = []
+        if i + 2 >= len(parts):
+            break
+        n = max(int(parts[i + 1] or 1), 1)
+        if parts[i + 2] == "A":
+            lines = text.splitlines(True)
+            # The cursor is on the last line, if it is not ended yet.
+            if text and not text.endswith("\n"):
+                n += 1
+            n = min(n, len(lines))
+            text, below = "".join(lines[:len(lines) - n]), lines[len(lines) - n:] + below
+        else:
+            # Back on the last line, if it is not ended.
+            if len(below) == n + 1 and not below[-1].endswith("\n"):
+                n += 1
+            text, below = text + "".join(below[:n]), below[n:]
     return text
 
 

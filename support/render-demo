@@ -21,6 +21,10 @@
 #	$ rm -rf ~/src/demo && mkdir ~/src/demo
 #	$ support/record-demo ~/src/demo session.json
 #	$ support/render-demo session.json docs/gh-pages/assets/images/dosh-demo.svg
+#
+# Or, all at once:
+#
+#	$ make demo
 import json, sys
 from xml.sax.saxutils import escape
 
@@ -38,17 +42,23 @@ def wrap(line, cols):
 def main(session, output):
     s = json.load(open(session))
     cols, rows = s["cols"], s["rows"]
-    lines = []  # (prompt, text, appear, typing start, typing end)
+    lines = []  # (prompt, text, appear, typing start, typing end, command)
     t, prompt, cleared = 1, s["prompt"], None
     for step in s["steps"]:
         cmd = step["cmd"]
         # Clear the screen after the pause of the end, before the loop.
         if cmd == "clear":
             t += HOLD - .6
-        start = t
-        t += TYPE * len(cmd)
-        appear = start - (HOLD if cmd == "clear" else .6) if lines else 0
-        lines.append((prompt, cmd, appear, start, t))
+        appear = t - (HOLD if cmd == "clear" else .6) if lines else 0
+        # Wrap the command as the terminal does: each row appears as it is
+        # typed.
+        n = cols - len(prompt)
+        chunks = [cmd[:n]] + [cmd[i:i + cols] for i in range(n, len(cmd), cols)]
+        for j, chunk in enumerate(chunks):
+            start = t
+            t += TYPE * len(chunk)
+            lines.append((prompt if j == 0 else "", chunk,
+                          appear if j == 0 else start, start, t, True))
         t += ENTER + min(max(step["done"], .1), 2)
         if cmd == "clear":
             cleared = t
@@ -56,12 +66,12 @@ def main(session, output):
             break
         for out in step["output"]:
             for row in wrap(out, cols):
-                lines.append(("", row, t, None, None))
+                lines.append(("", row, t, None, None, False))
         prompt = step["prompt"]
         t += .6 + min(.12 * len(step["output"]), 1.6)
     # The prompt that follows the last command, as the screen ends with it.
     if cleared is None:
-        lines.append((prompt, "", t - .6, None, None))
+        lines.append((prompt, "", t - .6, None, None, True))
         t += HOLD
     total = t
 
@@ -77,7 +87,7 @@ def main(session, output):
                "g,rect{animation:%gs step-end infinite}"
                % (FONT, FG, OUT, PROMPT, total))
     scroll = []
-    for i, (p, text, appear, ts, te) in enumerate(lines):
+    for i, (p, text, appear, ts, te, command) in enumerate(lines):
         y = PAD + (i + 1) * LINE - 5
         n = len(p) + len(text)
         attrs = ' y="%d"' % y
@@ -87,7 +97,7 @@ def main(session, output):
             content = '<tspan class="p">%s</tspan>%s' % (escape(p), escape(text))
         else:
             content = escape(text)
-        cls = "" if p else ' class="o"'
+        cls = "" if command else ' class="o"'
         item = '<text x="%d"%s%s>%s</text>' % (PAD, cls, attrs, content)
         if ts is not None and text:
             # The cover of the command, slid off a character at a time.
