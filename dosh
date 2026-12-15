@@ -119,6 +119,8 @@ Docker related options:
       --no-cache                Do not use cache when building the image.
       --rmi                     Remove the image and exit.
       --detach                  Detach the container.
+      --no-init                 Run without an init process inside the
+                                container.
       --exec CONTAINER          Execute in the container.
       --attach CONTAINER        Attach to the container.
       --kill CONTAINER          Kill the container.
@@ -158,6 +160,10 @@ Environment variables:
 
       DOSH_GROUPS               Run with host groups if set and not empty.
                                 Equivalent to --groups.
+
+      DOSH_NO_INIT              Run without an init process inside the
+                                container if set and not empty.
+                                Equivalent to --no-init.
 
       DOSH_MOUNT_OPTIONS        Set the bind mount volume options.
                                 Equivalent to --mount-options <OPTIONS>.
@@ -845,7 +851,7 @@ has_positional_parameter() {
 }
 
 is_doshopt() {
-	if [[ "$1" =~ ^--(no-auto-context|no-extra-options|no-doshprofile|no-doshrc|sudo|root|dind|groups|home|parent|tag|ls|gc|build|rebuild|build-only|no-cache|rmi|detach)$ ]]
+	if [[ "$1" =~ ^--(no-auto-context|no-extra-options|no-doshprofile|no-doshrc|sudo|root|dind|groups|home|parent|tag|ls|gc|build|rebuild|build-only|no-cache|rmi|detach|no-init)$ ]]
 	then
 		return 0
 	fi
@@ -1064,6 +1070,11 @@ if [[ ${groups:-} ]]
 then
 	DOSH_GROUPS="$groups"
 fi
+# --no-init to DOSH_NO_INIT
+if [[ ${no_init:-} ]]
+then
+	DOSH_NO_INIT="$no_init"
+fi
 # --no-extra-options resets DOSH_DOCKER_*_EXTRA_OPTS
 if [[ ${no_extra_options:-} ]]
 then
@@ -1276,7 +1287,10 @@ then
 	fi
 
 	# Forward signals to the whole process group, and reap processes
-	opts+=("--init" "--env" "TINI_KILL_PROCESS_GROUP=1")
+	if ! [[ ${DOSH_NO_INIT:-} ]]
+	then
+		opts+=("--init" "--env" "TINI_KILL_PROCESS_GROUP=1")
+	fi
 
 	# Bind mount the home directory
 	if [[ ${home:-} ]]

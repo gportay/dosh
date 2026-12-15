@@ -242,6 +242,9 @@ line, through *docker-run(1)*.
 **--detach**::
 	Detach the container.
 
+**--no-init**::
+	Run without an init process inside the container.
+
 **--exec CONTAINER**::
 	Execute in the container.
 
@@ -305,6 +308,10 @@ line, through *docker-run(1)*.
 **DOSH_GROUPS**::
 	Run with host groups if set and not empty.
 	Equivalent to --groups.
+
+**DOSH_NO_INIT**::
+	Run without an init process inside the container if set and not empty.
+	Equivalent to --no-init.
 
 **DOSH_MOUNT_OPTIONS**::
 	Set the bind mount volume options.

@@ -246,6 +246,26 @@ else
 fi
 echo
 
+run "Test option --no-init"
+if dosh --dry-run --no-init 2>&1 | tee /dev/stderr | \
+   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+"
+then
+	ok
+else
+	ko
+fi
+echo
+
+run "Test DOSH_NO_INIT environment variable"
+if DOSH_NO_INIT=1 dosh --dry-run 2>&1 | tee /dev/stderr | \
+   grep -q "${docker[*]} run --rm --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --interactive --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+"
+then
+	ok
+else
+	ko
+fi
+echo
+
 run "Test option --verbose"
 if dosh --verbose -c "true" 2>&1 >/dev/null | tee /dev/stderr | \
    grep -q "${docker[*]} run --rm --init --env TINI_KILL_PROCESS_GROUP=1 --volume $PWD:$PWD:rw --user $UID:${GROUPS[0]} --env USER=$USER --env HOME=$HOME --workdir $PWD --env DOSHLVL=1 --entrypoint /bin/sh dosh-$USER-[0-9a-z]\{64\}-[0-9a-z-]\+ -c true"
