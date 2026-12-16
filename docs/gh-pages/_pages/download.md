@@ -7,14 +7,24 @@ excerpt: "Download dosh for Debian, Ubuntu, Raspberry Pi OS, Fedora, Asahi Linux
 ## Windows Subsystem for Linux {#wsl}
 {: data-tab="WSL" data-icon="fab fa-windows"}
 
-Install [Docker Desktop for Windows] first, and then Ubuntu with
-`wsl --install`. Turn on **Settings** › **Resources** › **WSL integration** in
-Docker Desktop. Finally, in **Ubuntu**:
+Install [WSL] with the Ubuntu distribution, and enter it, from **PowerShell**:
+
+```console
+> wsl.exe --install
+> wsl.exe --distribution Ubuntu
+```
+
+Then, in **Ubuntu**, install [Docker Engine on Ubuntu]; finally, download and
+install the package:
 
 ```console
 $ curl -LO https://github.com/gportay/dosh/releases/download/9/dosh_9_all.deb
 $ sudo apt install ./dosh_9_all.deb
 ```
+
+**Note:** Ubuntu is an example: set up another distribution of WSL instead, and
+install the package of that distribution, as in [GNU/Linux](#linux).
+{: .notice--info}
 
 ## GNU/Linux {#linux}
 {: data-tab="Linux" data-icon="fab fa-linux"}
@@ -154,10 +164,11 @@ $ brew install gportay/dosh/dosh
 ```
 
 [Docker Engine]: https://docs.docker.com/engine/install/
-[Docker Desktop for Windows]: https://docs.docker.com/desktop/setup/install/windows-install/
+[Docker Engine on Ubuntu]: https://docs.docker.com/engine/install/ubuntu/
 [Docker Desktop for Mac]: https://docs.docker.com/desktop/setup/install/mac-install/
 [Homebrew]: https://brew.sh/
 [MacPorts]: https://www.macports.org/
+[WSL]: https://learn.microsoft.com/en-us/windows/wsl/setup/environment
 
 <script>
   // List the sections in tabs, and open the tab of the visitor's operating
