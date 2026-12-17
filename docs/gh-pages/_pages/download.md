@@ -108,7 +108,8 @@ Then, install it from a terminal:
 $ sudo installer -pkg ~/Downloads/dosh-9.pkg -target /
 ```
 
-_Note_: The macOS package requires bash 4.2 or later, whereas macOS comes
+<div class="notice--info" markdown="1">
+**Note:** The macOS package requires bash 4.2 or later, whereas macOS comes
 with bash 3.2; install it using one of the third-party package managers
 [Homebrew] or [MacPorts]:
 
@@ -116,10 +117,12 @@ with bash 3.2; install it using one of the third-party package managers
 $ brew install bash
 $ sudo port install bash
 ```
+</div>
 
-_Note_: The macOS package is not signed nor notarized by Apple; Gatekeeper
+**Note:** The macOS package is not signed nor notarized by Apple; Gatekeeper
 blocks it if opened in Finder. Install it from a terminal, as above, or allow
 it in **System Settings** › **Privacy & Security** › **Open Anyway**.
+{: .notice--info}
 
 ## Homebrew
 {: data-icon="dosh-icon dosh-icon--homebrew"}
