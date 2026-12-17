@@ -92,6 +92,14 @@ containers:
 DOSHELL="$SHELL"
 ```
 
+**Note:** `~/.dosh_profile` only illustrates the startup files here: the shell
+depends on the image, so `DOSHELL` belongs next to the `Dockerfile` that
+installs it, in the local `./doshrc` of the project, committed with it. Keep
+`~/.dosh_profile` for the setup of your own machine, such as a docker compatible
+command line, or the options of rootless containers; see the [compatibility]
+page.
+{: .notice--info}
+
 The dosh sources ship a `doshrc` that tunes each environment. For example, it
 publishes the ports of this website, when the Jekyll `Dockerfile` is used:
 
@@ -193,5 +201,6 @@ and Podman. Have a question? Visit the [support page].
 
 [download page]: {{ "/download/" | relative_url }}
 [support page]: {{ "/support/" | relative_url }}
+[compatibility]: {{ "/compatibility/" | relative_url }}
 [Docker]: https://docs.docker.com/engine/install/
 [documentation]: https://dosh.readthedocs.io/
