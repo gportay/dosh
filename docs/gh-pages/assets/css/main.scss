@@ -111,6 +111,18 @@ button:focus:not(:focus-visible) {
   box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
 }
 
+/* Notes: the theme color on its pale tint, with a bar of the theme color. */
+.notice--info {
+  border-left: .25rem solid $dosh-teal;
+  background-color: $dosh-teal-pale;
+  box-shadow: none;
+  color: $dosh-black;
+
+  a {
+    color: $dosh-teal-dark;
+  }
+}
+
 /* Highlight keywords: the theme color on its light tint. */
 mark {
   padding: 0 .15em;
@@ -715,6 +727,15 @@ $dosh-dark-muted: #b3b3b3;
   mark {
     background: $dosh-teal-dark;
     color: $dosh-teal-light;
+  }
+
+  .notice--info {
+    background-color: $dosh-dark-surface;
+    color: #fff;
+
+    a {
+      color: $dosh-teal-light;
+    }
   }
 
   hr,
