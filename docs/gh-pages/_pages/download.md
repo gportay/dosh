@@ -269,6 +269,17 @@ $ brew install gportay/dosh/dosh
       }
     });
 
+    // Open the section of the links to a tab, as the theme scrolls to them
+    // without a hashchange event.
+    document.addEventListener("click", function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      var id = link && link.getAttribute("href").slice(1);
+      if (ids.indexOf(id) !== -1) {
+        select(id);
+        tabs.scrollIntoView();
+      }
+    });
+
     // Open the section of the visitor's operating system.
     var ua = navigator.userAgent || "";
     var platform = ua + " " + ((navigator.userAgentData &&
